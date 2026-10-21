@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png -text
+*.SLDPRT -text
+*.step -text

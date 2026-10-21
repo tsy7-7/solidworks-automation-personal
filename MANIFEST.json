@@ -1,0 +1,1347 @@
+{
+  "distribution_id": "1.2.0-local-smartdims.20261021",
+  "repository_edition": "2026.10.22",
+  "source_repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "bytes": 59,
+      "sha256": "e8b8b0d445ee99baccec75690662526398ff161e32a4af1ee822af3c5b3d3d26"
+    },
+    {
+      "path": ".github/workflows/check.yml",
+      "bytes": 621,
+      "sha256": "c361561933403645aed29d1a269f3603b9e5edcb4d66575ba56a79d95a03bf02"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 184,
+      "sha256": "796b2968bddbb668d406cc4a4be5f79589815af93e33fd87da316228c7d651b1"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 917,
+      "sha256": "a5cb863e8159bf14dcd0ce9a8bd3b098d8fab5594668bf7cd7b5b9e2fb6aabfb"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "bytes": 1059,
+      "sha256": "9d540beda9421688e96db902d22ec926e5ef696c2a3982fdb3483d483c0708ad"
+    },
+    {
+      "path": "docs/guide.zh-CN.md",
+      "bytes": 20304,
+      "sha256": "de34e5ea01431ac041081db2d99a5973c5c50fe774fc263dbb2a5e5d30c4eb3e"
+    },
+    {
+      "path": "docs/images/02_EqualEdges_Square.png",
+      "bytes": 136035,
+      "sha256": "45fd251a3585974535ac36495d3ca4a6a16adb47f214f7fcc601aa31cb0d3ef5"
+    },
+    {
+      "path": "docs/images/03_EqualCircles_Seed.png",
+      "bytes": 138691,
+      "sha256": "b95acf76f15e66ef0d3d9ef440433e69a6fa0dbecc05e9bb6caf08abd04e215c"
+    },
+    {
+      "path": "docs/images/04_Concentric_Ring.png",
+      "bytes": 141265,
+      "sha256": "4505e4002b7504d3f81f349b9198dd3370528e3f4e3faa4ea3cc812f3955687a"
+    },
+    {
+      "path": "docs/images/all_features_isometric.png",
+      "bytes": 277442,
+      "sha256": "7651277277de4ddff065614adc4ea92f7ee78a0c4e1351e12692dfb922ebd891"
+    },
+    {
+      "path": "docs/installation.zh-CN.md",
+      "bytes": 4764,
+      "sha256": "d2873cc3c22badfc2e9ea2cd701336597e2b2cb250fb7a61d4b8724bde6d43dc"
+    },
+    {
+      "path": "docs/SHARE-PACKAGE-VALIDATION-20261021.md",
+      "bytes": 1644,
+      "sha256": "8bc6ef65fb3e13bbd5675e9ffa01e5664803fc44804c202f891f0788d997e408"
+    },
+    {
+      "path": "docs/VALIDATION.md",
+      "bytes": 1125,
+      "sha256": "684a0a12085e43622d5fee872267479c423754255c152bce1fa9466f4ca43fd2"
+    },
+    {
+      "path": "Install-Skill.ps1",
+      "bytes": 3381,
+      "sha256": "e3d11d9830c753ad1e49b4ba4b16bfd44d2d6c1c11d03767a10fc9d2f7d49bfd"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1175,
+      "sha256": "c1ffa1d9e1c122bc837d1e4a8392731e5c6de9676414be36676d0ed6231ac22d"
+    },
+    {
+      "path": "licenses/UPSTREAM-MIT.txt",
+      "bytes": 1097,
+      "sha256": "c4fdf46b5ebb48917864deffb876ef098af2d7ac7392616c9015e1a4cf6af862"
+    },
+    {
+      "path": "NOTICE.md",
+      "bytes": 1759,
+      "sha256": "48df33b6aa10ace06df165cb06abd78788a5d5b9b6f2af3c47d748b1d5ef9ec8"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4189,
+      "sha256": "e6701998e271a710d3049021b43f233225955026cbbd8329c8fdc52375f9c735"
+    },
+    {
+      "path": "release.json",
+      "bytes": 151,
+      "sha256": "242a72b45f341b5ae9bd269f7dc417b9039cd2ef485ef5d08b64faffff31e589"
+    },
+    {
+      "path": "Run-Example.ps1",
+      "bytes": 771,
+      "sha256": "94aabd0ee8ec08d0d05ba7d6a86faa870036e58958361043bc7b715850e85430"
+    },
+    {
+      "path": "scripts/build_release.py",
+      "bytes": 2601,
+      "sha256": "dc6114aac54c61bffed5201ad5d8b2f706ab6aacceb50881bfa108b08f7803ea"
+    },
+    {
+      "path": "scripts/generate_manifest.py",
+      "bytes": 1051,
+      "sha256": "fb684dce35e571ef388d5193ea30473cc5f9ccdc077b695523a8e10c7e5d9edd"
+    },
+    {
+      "path": "scripts/validate_repository.py",
+      "bytes": 2990,
+      "sha256": "aeb507b65ae23ad3c00167df171786e88f086be7d8db35b3b16504af58bc3182"
+    },
+    {
+      "path": "solidworks-automation/.gitignore",
+      "bytes": 1034,
+      "sha256": "aa9f2e5dcbf066407dad37db2d51e1df08ac17eb559673f9261e23b968208d2d"
+    },
+    {
+      "path": "solidworks-automation/agents/openai.yaml",
+      "bytes": 292,
+      "sha256": "8ff7af6b2918dc592a77e034718030b92fed3a91014dcb038835a5f8a386ef1e"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/__init__.py",
+      "bytes": 43,
+      "sha256": "2b690db927d7cd778d631e83e077301b3e7f725bd1b6a008d31787957e8f541a"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/__init__.py",
+      "bytes": 61,
+      "sha256": "5c1514e87bb2ee0a73b5395690b09b4fa66bbd4cb5c6e7d74652d333662781d7"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/agent_contracts.py",
+      "bytes": 19564,
+      "sha256": "9472986383f7ad1058047226e6249dc9673ac021c255c897c7bc497d6737ccc3"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/agent_providers.py",
+      "bytes": 11080,
+      "sha256": "abaefa99f2624bae9f0cc38a2e0fb4b4a54228776e9c8c8f0143b7a233db1b8f"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/app.py",
+      "bytes": 36082,
+      "sha256": "d841875305ff4c62019748834a80ed37a9f9666a876ffcb0902999641ff65122"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/artifact_ledger.py",
+      "bytes": 6333,
+      "sha256": "98a8e4afdfd5156aac7cbdda4c8f3a292d4ce95c9ee4fc04a00fdb9ab21a3150"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/cad_core_contracts.py",
+      "bytes": 6204,
+      "sha256": "46c2ea9489868875c5e111a9a3763f4a9898b14370255fbe46eaf9d2774b80cb"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/core.py",
+      "bytes": 5697,
+      "sha256": "ec5f0cb88c9fd9952373ef80fa86211da4b98062e40fee030ec24824ad3eb87a"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/engineering_orchestrator.py",
+      "bytes": 27850,
+      "sha256": "0fb7f27d5b24e7e35403374e4014af3c8fdb08fa5395953434f896c6be756f12"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/knowledge_retrieval.py",
+      "bytes": 10808,
+      "sha256": "d34bd7361b087b3034e1654f72fff6354aed081bb41f95dd30f2f1b7c48cab91"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/mock_runner.py",
+      "bytes": 11010,
+      "sha256": "e5aa7059fbff3466c3b390d08d546aac6cc30e9acac504dae7f7d318b907bea4"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/queue_worker.py",
+      "bytes": 57910,
+      "sha256": "bf6c54529680c3fd925ec161c04109197bfe49b92a57fff08d0226c38a52f6b4"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/reviewer_gate.py",
+      "bytes": 20356,
+      "sha256": "fbd35aa93c6aa25fa93fab124ca78b4621aea49c9342a1b592a340e83d1b95ed"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/advanced_geometry.schema.json",
+      "bytes": 1548,
+      "sha256": "a30cf3f07eb5b4d6a10678043f99344eab93847e9b4058acea2bc4dbe304ad56"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/advanced_surface.schema.json",
+      "bytes": 2750,
+      "sha256": "cd611fc44dbe805bafdc3ca38039068758670cea70f0e1494a721f462b092ede"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/automation_job.schema.json",
+      "bytes": 7904,
+      "sha256": "a763f131e89079e8a2bbb6e59e943912a35282854e7e39a3bb66e039e7d48ce8"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/codex_final_response.schema.json",
+      "bytes": 1320,
+      "sha256": "894809a7841a67a59c1e184f8ab974c583d1d64dda92c6948c3e3ec04a405023"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/evidence_graph.schema.json",
+      "bytes": 1097,
+      "sha256": "e6132d2004882bda62cd305a940cd38ce5c99ed86a71d3a8780ad44181e53a83"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/fea_analysis.schema.json",
+      "bytes": 7391,
+      "sha256": "5fa0f83cc8377138d01d3563c6101641186e570287cc979787b50deecdf0d63c"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/neutral_cad_document.schema.json",
+      "bytes": 1833,
+      "sha256": "26c01d2177a1ad073e5e5c7828b0a3a21237d1a4cd88fc447e056c1cd2c2fd21"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/schemas/preview_manifest.schema.json",
+      "bytes": 1261,
+      "sha256": "195c38ded6bafdb217138d7282ce5c1ddcea44a87979fc4b410db3ad649ef4fd"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/style.py",
+      "bytes": 3796,
+      "sha256": "bcf226b06ecf4e791399b2823b6e2fbc9738ac70ee9735f1a34e36b89f60f7e5"
+    },
+    {
+      "path": "solidworks-automation/apps/desktop/cad_workbench/worker_health.py",
+      "bytes": 2728,
+      "sha256": "3459e04a951acb1de2404b4756c434b4a1135a68098ac905c0a82bfce01025c2"
+    },
+    {
+      "path": "solidworks-automation/capabilities.yaml",
+      "bytes": 14959,
+      "sha256": "fd647a76d6fa454dcd716e798e1f26f04116a605e890f61a15d86422e3cf9ba7"
+    },
+    {
+      "path": "solidworks-automation/docs/agent-framework/enterprise-agent-control-plane.md",
+      "bytes": 6230,
+      "sha256": "59e6b053223d29abebeee6829e56b4ab306d40017a8ef504429f2445bb955eb0"
+    },
+    {
+      "path": "solidworks-automation/docs/CAD_STUDIO_USER_MANUAL.md",
+      "bytes": 15831,
+      "sha256": "32ee55bf80ec0716a18c347f806ddfeaecf2561f255239fad77ca4ab25398d4e"
+    },
+    {
+      "path": "solidworks-automation/docs/market-research-2026.md",
+      "bytes": 14382,
+      "sha256": "f88a3c2221cc3920b2c341d2dbf8432e7c58f2b859fe8069a1cb5da1ef24e24c"
+    },
+    {
+      "path": "solidworks-automation/docs/product-mvp-spec.md",
+      "bytes": 21509,
+      "sha256": "f889941b89a44e7c36be98f25cb6c9b7f341c98cc7083234a6b00ff32d225ae8"
+    },
+    {
+      "path": "solidworks-automation/docs/research/week1-js-cad-viewers.md",
+      "bytes": 2265,
+      "sha256": "0f05f565a8694ba20fbadd541b9a8ca6ffa859bdd2e208826221358761200a5e"
+    },
+    {
+      "path": "solidworks-automation/docs/skill-map.md",
+      "bytes": 2177,
+      "sha256": "619d90662bd44a08ed01a537e9bfef75898f10f8004a7bd300c514a4dcc3bca0"
+    },
+    {
+      "path": "solidworks-automation/docs/weekly-delivery-plan.md",
+      "bytes": 12141,
+      "sha256": "a6c96871fdc859ad990a63f1653b8c503239e461c367d41c898651645b9a2dbe"
+    },
+    {
+      "path": "solidworks-automation/examples/01_basic_part.py",
+      "bytes": 959,
+      "sha256": "8aadfdff87a3419efbadfb4a236b2f60e94cfba2ef1ec590b7139bc916a2a3b4"
+    },
+    {
+      "path": "solidworks-automation/examples/02_complex_part.py",
+      "bytes": 1554,
+      "sha256": "1ec1997bb81f417e89ae4829c61e6543ac6db1de16f27ff875b77de5390433f2"
+    },
+    {
+      "path": "solidworks-automation/examples/03_assembly.py",
+      "bytes": 1317,
+      "sha256": "9fbec259c9865ae13613cfcc48dbcda3e0b232c2fc2da69c8d39a19fcceed43e"
+    },
+    {
+      "path": "solidworks-automation/examples/04_batch_export.py",
+      "bytes": 1023,
+      "sha256": "bd20af07a1557f30a274629045396c297c724d92a55b6af6b40326f38ff2ab7e"
+    },
+    {
+      "path": "solidworks-automation/examples/05_drawing.py",
+      "bytes": 1297,
+      "sha256": "abfe936dd8452ae6f98f33c05dc78cdcb82ebb7aea529dfbec7cc71ad52450af"
+    },
+    {
+      "path": "solidworks-automation/examples/06_friendly_api.py",
+      "bytes": 866,
+      "sha256": "db0a2a414d02784bf928355db241c2567dd59cf8ef6ddaa9ae619ba54ef9adb2"
+    },
+    {
+      "path": "solidworks-automation/examples/07_motion_study_rotary_motor.py",
+      "bytes": 1545,
+      "sha256": "f53356c4e35d94835811c36d962bef297f1d52bea5ae6dc9f2c2d64dfaef5a1f"
+    },
+    {
+      "path": "solidworks-automation/examples/08_mini_fan_motion_assembly.py",
+      "bytes": 12284,
+      "sha256": "e485895042001a7e5f0b17ab4b19edd2678cb588f152f797440d335709543085"
+    },
+    {
+      "path": "solidworks-automation/examples/fea_tetra_static.json",
+      "bytes": 959,
+      "sha256": "19a3376c6375911db84d39cf31269a97b1d99170996ba4c9c55a2aa16257a628"
+    },
+    {
+      "path": "solidworks-automation/examples/generate_fea_convergence_example.py",
+      "bytes": 3770,
+      "sha256": "f8f43e1bf3282f5e587e8cd1c3b2b9d0e696885805a2a2463cf4ddf7c47365d0"
+    },
+    {
+      "path": "solidworks-automation/examples/ocp_loft_adapter.json",
+      "bytes": 494,
+      "sha256": "75cf79bfb500e14654a967f04e678a61a315dbec319a007b82a7ead172cd3715"
+    },
+    {
+      "path": "solidworks-automation/examples/README.md",
+      "bytes": 3848,
+      "sha256": "8d8d2d28619b77af60f1ed95a17fa6b51a745cdec383540f3d9a90838ac31b11"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/build_test.py",
+      "bytes": 11059,
+      "sha256": "098b42ecdf6f5a10ffaea915569e16a01aa790ca852d24a7dafe56527ed48a6c"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/README.md",
+      "bytes": 2189,
+      "sha256": "c1f595fa80828cc36b551fb309bcbbb55d69790c3b2d20397f50d70382308898"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/repair_through.py",
+      "bytes": 940,
+      "sha256": "7825f3d4faed00b1787755f8e46c75c8ec06b1129b1ab1a26e69a6cf1aeb74a0"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/01_Base_140x100.png",
+      "bytes": 264333,
+      "sha256": "a769adeb87fc4481027ce5f611cf85c7baa5ce7496a1f5ccd85d4b7a5faa965e"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/02_EqualEdges_Square.png",
+      "bytes": 136035,
+      "sha256": "45fd251a3585974535ac36495d3ca4a6a16adb47f214f7fcc601aa31cb0d3ef5"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/03_EqualCircles_Seed.png",
+      "bytes": 138691,
+      "sha256": "b95acf76f15e66ef0d3d9ef440433e69a6fa0dbecc05e9bb6caf08abd04e215c"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/04_Concentric_Ring.png",
+      "bytes": 141265,
+      "sha256": "4505e4002b7504d3f81f349b9198dd3370528e3f4e3faa4ea3cc812f3955687a"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/05_RadialHole_Seed.png",
+      "bytes": 123341,
+      "sha256": "b79b0f3a602e44180667c303cf8173cb84a36020d01350f29996d696b9a7ab2e"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/all_features_front.png",
+      "bytes": 142772,
+      "sha256": "901124f5f6e116ec0ac894591143bb1778417241edc8193ae48275fa47d05b23"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/all_features_isometric.png",
+      "bytes": 277442,
+      "sha256": "7651277277de4ddff065614adc4ea92f7ee78a0c4e1351e12692dfb922ebd891"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/native_validation.json",
+      "bytes": 37396,
+      "sha256": "62600e33f5c6e19abfafdbfd5797cf8fc32ba364387ac07e207108c50108178e"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/SmartDimension_AllFeatures.SLDPRT",
+      "bytes": 127909,
+      "sha256": "a8bb60570e9a648b552bdf808ad2734a66ac518f3c14c6f07426a7de8a92419e"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/samples/SmartDimension_AllFeatures.step",
+      "bytes": 122672,
+      "sha256": "78d563e1ef5a55822c936b07f630eea094035820f0ed3d299ce23f3988f3e287"
+    },
+    {
+      "path": "solidworks-automation/examples/validated-smart-dimensions/validate_test.py",
+      "bytes": 8730,
+      "sha256": "6c9426ce6bd72af11a2eb06f92dfb67971e758ae38ffb61e0dab0327500840ea"
+    },
+    {
+      "path": "solidworks-automation/golden-workflows.yaml",
+      "bytes": 2886,
+      "sha256": "5e244249fb3d64be932e4d7a6bf8d37b8f39d3bae90d983780348308990e09e0"
+    },
+    {
+      "path": "solidworks-automation/install.js",
+      "bytes": 364,
+      "sha256": "bdfbd1c4d4a80f89e294e29b26adafe93ce4de880937d059f66c69a298487d76"
+    },
+    {
+      "path": "solidworks-automation/LICENSE",
+      "bytes": 1097,
+      "sha256": "c4fdf46b5ebb48917864deffb876ef098af2d7ac7392616c9015e1a4cf6af862"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/README.md",
+      "bytes": 9694,
+      "sha256": "677f45fa40bc464b994c69e00fec86ddff398ff2e25e295cfe91a04d3e06a59b"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/register_all_ai_mcp.js",
+      "bytes": 10501,
+      "sha256": "33c110b59339171979e0688902ba11dfda87367483a29c5f30507c4b343d2bfb"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/register_all_ai_mcp.ps1",
+      "bytes": 1108,
+      "sha256": "fa2e3096dd2c8896ad8b5a3754b623d9b44e9226d9578f140461d39ee16182da"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/register_codex_mcp.ps1",
+      "bytes": 2669,
+      "sha256": "28ac36aae9931714d80a5a55e6ae20d2e5f5834a92439a99d907845b8930760c"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/requirements.txt",
+      "bytes": 56,
+      "sha256": "758ad3c24e0e194d101a7afcdfd637c048deace9b4d6de06582248424bcbf8d0"
+    },
+    {
+      "path": "solidworks-automation/mcp-server/server.py",
+      "bytes": 84707,
+      "sha256": "fd19f10782d3e15fee83d90a15230162b39d07631bb3a77d8319c8f4a8ff1216"
+    },
+    {
+      "path": "solidworks-automation/package.json",
+      "bytes": 816,
+      "sha256": "191c572b6dbd04cee905952b685f15247366ccbae2f45cc423819bcf7d93f6ee"
+    },
+    {
+      "path": "solidworks-automation/README.md",
+      "bytes": 908,
+      "sha256": "f7d9d38e0d44d94fb4a4bdcaeeb662cbb43647516eefad40d6f000dd480bee6c"
+    },
+    {
+      "path": "solidworks-automation/references/advanced.md",
+      "bytes": 5704,
+      "sha256": "03f44c0907a163b7b4a445f7fe899709ad0aa19b3b6dafa1a4dea45c22417a69"
+    },
+    {
+      "path": "solidworks-automation/references/agent-provider-architecture.md",
+      "bytes": 4231,
+      "sha256": "577e080e4c78913c29d38cf09ada249cbdf25d39ea7e76af5e1df05838459a97"
+    },
+    {
+      "path": "solidworks-automation/references/api-lookup.md",
+      "bytes": 4782,
+      "sha256": "047a74b9c0b1dc19e7888e6bcc3e61d6f60e1ef7d78a2506639f47b9ffacf964"
+    },
+    {
+      "path": "solidworks-automation/references/appearance.md",
+      "bytes": 3540,
+      "sha256": "72c5ac31fca001705a05a1da4e334734742f7d5beaece2b1b8d6e6d1bea1c8b7"
+    },
+    {
+      "path": "solidworks-automation/references/assembly.md",
+      "bytes": 10241,
+      "sha256": "322744fd36c61535947a05b8625e86c8094913e3e17732a94ee42b270030a382"
+    },
+    {
+      "path": "solidworks-automation/references/complex-hole-features.md",
+      "bytes": 2801,
+      "sha256": "d05f4ee02b81b4963b1dfd96f3964b64fd6bbac5804921a0595e3e75ad6d6a7c"
+    },
+    {
+      "path": "solidworks-automation/references/complex-mechanical-routing.md",
+      "bytes": 3798,
+      "sha256": "d3e42d0103325ccc7a8f44fdb683445702f00d0216b9279fe731acb30d472154"
+    },
+    {
+      "path": "solidworks-automation/references/drawing-workflow.md",
+      "bytes": 13592,
+      "sha256": "40c2e5d62fef0af027f73950cfbf169224b41a6efc9f160f408ed39db58796c1"
+    },
+    {
+      "path": "solidworks-automation/references/drawing.md",
+      "bytes": 9066,
+      "sha256": "a9bf1ea62145f060bbcb6b1f66cf98f91c6ea4d87a5331415ca4687527789dd3"
+    },
+    {
+      "path": "solidworks-automation/references/enterprise-agent-rag.md",
+      "bytes": 3256,
+      "sha256": "7fec6a3361b77cd36cb5345b8ed3ef1f8c69e86e52d2828000616ede1d8e30b0"
+    },
+    {
+      "path": "solidworks-automation/references/export.md",
+      "bytes": 6962,
+      "sha256": "af693ad7ce8d0d1ef5d929e74b6716eb6f745b84cb2a447b793cb22f13549fa7"
+    },
+    {
+      "path": "solidworks-automation/references/mcp-server.md",
+      "bytes": 4491,
+      "sha256": "a85c63b05b796319b714ae6e2496f558277d71e5aad8cf495a0b022e8f9d36d4"
+    },
+    {
+      "path": "solidworks-automation/references/mesh-reference-import.md",
+      "bytes": 6110,
+      "sha256": "2ed839d35d8972975202393fa5ee72e964f41feb35f30f8c513d8cfb25d4ad72"
+    },
+    {
+      "path": "solidworks-automation/references/motion-study.md",
+      "bytes": 6988,
+      "sha256": "01c761f8c28c124aa211ac21808359d07fe89b37cad39b35b0c8773349c5c418"
+    },
+    {
+      "path": "solidworks-automation/references/openclaw.md",
+      "bytes": 4961,
+      "sha256": "53b827d25500b53a52e65082de9fb96ad8a073eaee3f3bcd710b0289761c7c2f"
+    },
+    {
+      "path": "solidworks-automation/references/parametric-and-resumable-modeling.md",
+      "bytes": 11472,
+      "sha256": "89fdc2c81540040645f27feee8f8474dec0d30e95c1a0e72e4527d6be56968e9"
+    },
+    {
+      "path": "solidworks-automation/references/part-modeling.md",
+      "bytes": 10991,
+      "sha256": "28a029a98e6f6d986a241287ddd25c943ccf05782566a5d1038fd03b4db571c4"
+    },
+    {
+      "path": "solidworks-automation/references/review.md",
+      "bytes": 4778,
+      "sha256": "7057f15dccbdc168c5c91d033c3e9e74d02271a33be82937681fa6843489781b"
+    },
+    {
+      "path": "solidworks-automation/references/troubleshooting.md",
+      "bytes": 26789,
+      "sha256": "0a1500caaa8cd92419a6050ecaebdc1a2697bec886b7867437248647f70685ee"
+    },
+    {
+      "path": "solidworks-automation/requirements-mesh.txt",
+      "bytes": 54,
+      "sha256": "80660286bf45ac987509c275f0f2dc1faad64bf36af5aa72e28d89b14c03eff0"
+    },
+    {
+      "path": "solidworks-automation/requirements-occt.txt",
+      "bytes": 46,
+      "sha256": "232b9cb2f56dd4174232eb7eecadc5d5be1bd504332c353b62213c9b4c8e108b"
+    },
+    {
+      "path": "solidworks-automation/requirements-pdf.txt",
+      "bytes": 17,
+      "sha256": "36ab08d76cd8a1c0b0d54bf5b3757ad9ed867938bdd4ae701384a986ad59b31f"
+    },
+    {
+      "path": "solidworks-automation/requirements.txt",
+      "bytes": 89,
+      "sha256": "91fdf006d206f7dd9146eaa73616540cf12afe77b8b7fe124623d6ac46714d1e"
+    },
+    {
+      "path": "solidworks-automation/scripts/__init__.py",
+      "bytes": 594,
+      "sha256": "d308198a5e3397c748a1fdfdcbcb03830d649f04a655a78a33267216f38e1c6f"
+    },
+    {
+      "path": "solidworks-automation/scripts/advanced_geometry.py",
+      "bytes": 13038,
+      "sha256": "076c684ee23b8cf15ab2a47afa0df6af705b0f999dee9794b9855aee9bbcd23e"
+    },
+    {
+      "path": "solidworks-automation/scripts/advanced_geometry_ocp.py",
+      "bytes": 26301,
+      "sha256": "8a195286e863978934fbe528f5ca440d7ebeeab2d9180a0d6ef1a5e643f4cac5"
+    },
+    {
+      "path": "solidworks-automation/scripts/advanced_surface_ocp.py",
+      "bytes": 28702,
+      "sha256": "82246a75cac3c487d94d50ac275d8224cf083f940e8a7025ea349d127af51991"
+    },
+    {
+      "path": "solidworks-automation/scripts/build_windows_release.ps1",
+      "bytes": 4218,
+      "sha256": "cc31027a73258aeed8053b9451a50b6d429e534f1e361f3425825867beded5ed"
+    },
+    {
+      "path": "solidworks-automation/scripts/cad_diagnostics.py",
+      "bytes": 2561,
+      "sha256": "bda5a7803b9e04cfde421ec8b540b23a5fa062dfd9a80bc165369f3e23069281"
+    },
+    {
+      "path": "solidworks-automation/scripts/cad_doctor.py",
+      "bytes": 11443,
+      "sha256": "601813770335bf031ffe15f60fb07c03d475b992e473d0eb45d7c0917c604946"
+    },
+    {
+      "path": "solidworks-automation/scripts/cad_installation.py",
+      "bytes": 12912,
+      "sha256": "a7af852f09e55568a2a26dd65bc8cf2d60d22b0927f8fc92601312d8a39fca25"
+    },
+    {
+      "path": "solidworks-automation/scripts/cad_studio.py",
+      "bytes": 15542,
+      "sha256": "a41e1555430d562e0ec126792af173122a7bfd44a3842df2b6bc4787da7b0753"
+    },
+    {
+      "path": "solidworks-automation/scripts/capabilities.py",
+      "bytes": 2429,
+      "sha256": "32c9be581ca27d3f6ab86ca8670e2fe2c52a9be8566b2a3a1ced368f17d70740"
+    },
+    {
+      "path": "solidworks-automation/scripts/delivery_compare.py",
+      "bytes": 3375,
+      "sha256": "d1e49666b4ac504baffb29a2799418418b892134e46c9b0b931ccf2c8ac605ce"
+    },
+    {
+      "path": "solidworks-automation/scripts/dfm_profiles.py",
+      "bytes": 12694,
+      "sha256": "eb0018b5e10a90e2a9ff970f24138fc6723685b89fbb6f6d0f7636450d89b6d8"
+    },
+    {
+      "path": "solidworks-automation/scripts/dfm_review.py",
+      "bytes": 48471,
+      "sha256": "891ab8a11666eadd09740d3c8bb8d908a0222e89101835aaa40a28d6ad600198"
+    },
+    {
+      "path": "solidworks-automation/scripts/dxf_preview_scene.py",
+      "bytes": 7767,
+      "sha256": "fc501a8b498a69828bfd6dc5bf94c5956d11714740eba8df6e7c8aeffc60e433"
+    },
+    {
+      "path": "solidworks-automation/scripts/fea_analysis.py",
+      "bytes": 44873,
+      "sha256": "c6ad9813e0380264cbf98aa1cb0e8996f82d2eaae153d49a8ee19d701c216023"
+    },
+    {
+      "path": "solidworks-automation/scripts/fea_convergence.py",
+      "bytes": 11862,
+      "sha256": "795e703535db6b3963a192407cce7f6daed99eabf33fe631e8e5af272fa36590"
+    },
+    {
+      "path": "solidworks-automation/scripts/headless_cad_writer.py",
+      "bytes": 34280,
+      "sha256": "f3d9b230d8898dfb354390b60400096c8e19c1a5dafbf2760b5b8aa07e455c34"
+    },
+    {
+      "path": "solidworks-automation/scripts/headless_occt_service.py",
+      "bytes": 13636,
+      "sha256": "a9296dc08bafb36136008165eb8c06deae03bd1f6468ced0f3fcfc55bcc0f0a9"
+    },
+    {
+      "path": "solidworks-automation/scripts/release_check.py",
+      "bytes": 4015,
+      "sha256": "5a01722243f0fad8fe3406851b165d245e44267ef51123fe25cbf9cbcea2d516"
+    },
+    {
+      "path": "solidworks-automation/scripts/routing_review.py",
+      "bytes": 27009,
+      "sha256": "ea5dae6b89e2b7d92d01f97b8f348b12c5edcbd102c1bdf6f80d83b984e56460"
+    },
+    {
+      "path": "solidworks-automation/scripts/stability_regression.py",
+      "bytes": 2413,
+      "sha256": "48fbf73fb96139f56a1cc7393ddf0116096986c50845c768953c28351c895517"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_appearance.py",
+      "bytes": 7151,
+      "sha256": "747661ebce0c65874c1b5f6ae8a945c93e35ce210cc5732338215b714d0600bb"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_assembly.py",
+      "bytes": 26309,
+      "sha256": "3c92453c6cebb700356fd639a94c689329b9f0e8e4a64d28ce8bdce21090aa8d"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_capability_probe.py",
+      "bytes": 6923,
+      "sha256": "9779b7d79e7c049df9cd3d0bb6f9bd4dd5666944614911b49e6e0d2545a25d72"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_connect.py",
+      "bytes": 17891,
+      "sha256": "7cd2781883ca0f33887f90b4fae275c8878209c380d93fdf14402bff397f8738"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_delivery.py",
+      "bytes": 51617,
+      "sha256": "48c7858dc414a57f6b628fad19a4cddbef1d199706089167dd3c07d3eedcee4e"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_document_data.py",
+      "bytes": 8002,
+      "sha256": "7c4b89a9b50c4cb71e5d5ecbe109c65dc4b246333d0b1a7cf101295cc4e6421d"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_drawing.py",
+      "bytes": 47824,
+      "sha256": "9777f84418e5a666cf350544c3501fef3a213a9a81e098635f1faccfaf3c34b2"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_entity_reference.py",
+      "bytes": 3204,
+      "sha256": "10841096283fec9742621ad7d93b9ba2161a4f90dbae7d42a433c52d0a836d1a"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_export.py",
+      "bytes": 12274,
+      "sha256": "a69384b56926b86a1526f234245655229969b09d15432c1e8daa331181da1860"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_hole_features.py",
+      "bytes": 10875,
+      "sha256": "b500ac53184335358ba18b9bb3e09b39768497fa9881b2f48c45331fc9a6b572"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_import_mesh_reference.py",
+      "bytes": 8686,
+      "sha256": "1f37ceb5f90eaf88ea66537a8d5d8d61f870cb961dbd705e40cb1aed67549539"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_macro_guard.py",
+      "bytes": 12391,
+      "sha256": "ade23996523ffd826fb0236a080516a145d94f221c351dd50b1d3d1eaa677929"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_motion.py",
+      "bytes": 18902,
+      "sha256": "2aac7ac1905c5a3fa45415b68579f4911f9d90a516f8635897f0a880cca6fc48"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_parametric.py",
+      "bytes": 10363,
+      "sha256": "f0ea91a12b35467758d035f02a3107141c1759dc74228f65edc938cb869f9f34"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_part.py",
+      "bytes": 24988,
+      "sha256": "eb7833ae5a65e8c8166d4247a1448297090bee5d530070da20c3eb218e06e820"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_part_job.py",
+      "bytes": 5527,
+      "sha256": "67292325c5be7f127a4015cbd90e242cbdd9809f2ee42637f8af40280a0602cf"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_preflight.py",
+      "bytes": 8426,
+      "sha256": "85fbd2fefb0ef5a28c36668a3bda07388bdf26b4a4fa4e860e1ce7a71cd79060"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_review.py",
+      "bytes": 46055,
+      "sha256": "7bd7940f8a88c37e071bbe842f4c761c4394660b553d8a45faf2737eabff782b"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_session.py",
+      "bytes": 7524,
+      "sha256": "1947d5687ff93d3b987d35400ef2953b717d3c28b595603179556192344431f1"
+    },
+    {
+      "path": "solidworks-automation/scripts/sync_bundled_skill.py",
+      "bytes": 4065,
+      "sha256": "7a8254b16fa25e7a3dd792e81be4340ea0c17aa9a97033b7485b8e8c6ccdea2c"
+    },
+    {
+      "path": "solidworks-automation/scripts/validate_mcp.py",
+      "bytes": 3274,
+      "sha256": "70d477b125c71d4131aecafa33c97c9f5e2f3e128ecb4c32ac0c9f7bd23dfbf8"
+    },
+    {
+      "path": "solidworks-automation/scripts/validate_skill.py",
+      "bytes": 5323,
+      "sha256": "0b7adc41ce80c943da23aed3cc9b77c1ef409b6287cb40fde380bb51af0e8f34"
+    },
+    {
+      "path": "solidworks-automation/setup.py",
+      "bytes": 562,
+      "sha256": "821260b5d8e28df22eb91a562b233baa0f81f598f5568dce4ae939d3b535e739"
+    },
+    {
+      "path": "solidworks-automation/SHARE-EDITION.md",
+      "bytes": 2548,
+      "sha256": "b12930be627aaa6d95e7dc9023a4ce4be778d1602a005bf314b675278e0b3dcb"
+    },
+    {
+      "path": "solidworks-automation/SKILL.md",
+      "bytes": 34050,
+      "sha256": "90d9a8b6efbdc83c60f835c24dce6680de3f5ae67fe90dad5afc989c4904910b"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/dotnet/CadStudio.AutoCAD2024/CadStudio.AutoCAD2024.csproj",
+      "bytes": 1588,
+      "sha256": "52afd02018b143724881c6c93c83bb0bc7ed20d5612a182b3c3bd94206c0221d"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/dotnet/CadStudio.AutoCAD2024/CadStudioCommands.cs",
+      "bytes": 15472,
+      "sha256": "0ae3257b3b4ea1b4aad3dc0bda826e14218300231fec9464aec68dea3e10a74c"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/dotnet/CadStudio.AutoCAD2024/NuGet.Config",
+      "bytes": 217,
+      "sha256": "f545a7e2ea14ac53cdfb91217cae67b8ff14275313f6298f9a3331d205b6c948"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/evals/evals.json",
+      "bytes": 1349,
+      "sha256": "ca4b794a0d06df86019363c5bf632c501fc0618dba8a36efa9113e0e2afcdd3f"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/examples/draw_mounting_plate.py",
+      "bytes": 1218,
+      "sha256": "89fbed5aa22750ce7014b501e87497c1cce5b1cfce5acfef612cbb91322fddbd"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/manifest.yaml",
+      "bytes": 839,
+      "sha256": "728acf6f755e1bd54dc7ca21c98ae1c1a8d43995bd38130513df2db951bbed30"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/README.md",
+      "bytes": 3687,
+      "sha256": "0f45d0c0de7252dcca841c9827b12539e2eecd8ec93ff3f1b050136ea021ff71"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/references/api-lookup.md",
+      "bytes": 4142,
+      "sha256": "76528abf1e7cc328709a4750946e844a5507eff418ae3b61d1716bb994860b16"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/references/engineering-patterns.md",
+      "bytes": 5027,
+      "sha256": "e0db2027dcb9fccb5bf394fb8ea1a8a6d5b2470ce29594dc9c465fa8fbdc9f3e"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/references/troubleshooting.md",
+      "bytes": 10166,
+      "sha256": "1d3011f34ef6933e83bb83ad0af6717dec2b349a14ec59c28536855bf806a25c"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_dotnet_preflight.py",
+      "bytes": 11406,
+      "sha256": "42f5acf59e7198964b45a478ecd247ca30ae5d1e5de39d993eba24b83ee386c5"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_dotnet_regression.py",
+      "bytes": 14463,
+      "sha256": "01da53e5778e50b9bf2be2f4d6bc55ef57643f578edfddf740fdc0c480e9bfc1"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_draw.py",
+      "bytes": 4869,
+      "sha256": "d32d3e94d4452bb961a1366281fb00cb1cba27bc0387fb41eacacc8a853996e7"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_headless.py",
+      "bytes": 11337,
+      "sha256": "f07825006969fc2fcd5ede1f1a5a1510ed5d48d4a56298801afa2d3266d337a9"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_preflight.py",
+      "bytes": 4296,
+      "sha256": "3cf7b26820e31a71b14b4095060972c3e683812f39e31fee487eb751e9ab2279"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_preview.py",
+      "bytes": 3699,
+      "sha256": "a62b3418aa7490f474aeb6288e14de911003090801fe746908e9eb24f73e7872"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_review.py",
+      "bytes": 3701,
+      "sha256": "c1b0471ee1237008cbb13f7be7805e642c176b977a17b33e30b44dec1ac6deb5"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/scripts/acad_session.py",
+      "bytes": 29970,
+      "sha256": "053acc7783213c55bc9466dd9417d5a7226e067513dc43df7e2cc80523b598f4"
+    },
+    {
+      "path": "solidworks-automation/subskills/autocad-automation/SKILL.md",
+      "bytes": 14046,
+      "sha256": "9ae911c71a31dc656420d056b522321a0a30ccfe7a601902e07cbf5a56526ccf"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/agents/openai.yaml",
+      "bytes": 298,
+      "sha256": "a1d5bf93f7a198a09db1f1294376194fae0ebb680ef4e3672a7a4616fdb16d6e"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/manifest.yaml",
+      "bytes": 436,
+      "sha256": "939fa2915c273f231c2cea51966c9142310559ae0ca75a8c17e81d5cc2c7d13b"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/README.md",
+      "bytes": 1586,
+      "sha256": "56d09fe4de5642e81c5da670d27bd5822314676ddb263a79a4102c3ae137c1c0"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/references/cnc-fillet-chamfer-lessons.md",
+      "bytes": 4883,
+      "sha256": "123f0372b492a6f5da02012b0b5dbb783fa73e099aef8433a4c1dfcaecdaee46"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/scripts/create_cnc_mount_template.py",
+      "bytes": 13443,
+      "sha256": "8866d0188a491223601f2ea8209b3ebffc78dd23ac0ba331912a5547ce6b0882"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-fillet-chamfer-cnc/SKILL.md",
+      "bytes": 4077,
+      "sha256": "008d56b458aa3344c704847527c6070c4a5d1dbc4c898ac407e05fef8c8bff4a"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/agents/openai.yaml",
+      "bytes": 233,
+      "sha256": "ad07070312c3d81babc28fca14a4f2f274552b21a5288d07602e1aeb6fb3aa92"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/manifest.yaml",
+      "bytes": 417,
+      "sha256": "82dbcde5c8b5e92634d572cbd2b939804206d0046679196141562947f43de9b5"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/README.md",
+      "bytes": 1615,
+      "sha256": "f2937fbc12bab42b01843c4724234a494d9a7c00347aae8ab865b4d975427373"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/references/threaded-hole-lessons.md",
+      "bytes": 5351,
+      "sha256": "08d46d661a64301ebca19731dee1b138e0b86237d82c1e6b8b06bdbb213632af"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/scripts/create_threaded_hole_template.py",
+      "bytes": 22115,
+      "sha256": "9d8fe68890ae96b575439831f7d962d7c79cb190aaae7f864d5e9781ab75fd83"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-threaded-holes/SKILL.md",
+      "bytes": 5389,
+      "sha256": "e99480285f4cc424cbb2dbd4fbdd0ca220eaaecbe55cb44440de6a17252a4019"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/examples/motor_mount_brief.txt",
+      "bytes": 283,
+      "sha256": "ac60f57e8718f02a3de01aa452400a0c6955b2a99a0a7872ad391dbb1ad850d0"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/examples/motor_mount_execution.md",
+      "bytes": 1671,
+      "sha256": "6b18ab57529e9b0bdf892551d7542abc1da78ec466c1c08c3d6f290a5382fae5"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/examples/motor_mount_plan.json",
+      "bytes": 5184,
+      "sha256": "8e270f6b09463479203d7679e6cf2c3ef7f2d3ba9747b15805f12c81f829ae48"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/knowledge/manufacturing_rules.yaml",
+      "bytes": 1713,
+      "sha256": "cb68acbe2c6000c5c9764b931127f40ddb649e58d7e5dcfaa7cea42427679e9b"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/manifest.yaml",
+      "bytes": 668,
+      "sha256": "d1d0aadc0a971b42bc029f3176e9501e91e5d995bb1ee71cce8191d040ee9fac"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/prompts/solidworks_parametric_planner.md",
+      "bytes": 1743,
+      "sha256": "7106e546fefeb6b34e9303702004fd014bc6b041367d0ea0137a4afde016d854"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/README.md",
+      "bytes": 2800,
+      "sha256": "916e21d9fcd817d7d1f2a33882598c4548a7ad9e71b3ffd1059f60eef1c0be64"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/references/vibecad-roadmap.md",
+      "bytes": 2357,
+      "sha256": "021817f69b0d4911bc39e9413057c1135625072e1f228d1a1f21b825f820fdc6"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/schemas/design_plan.schema.json",
+      "bytes": 2347,
+      "sha256": "3444b9f21bb0a50851353853a8749350bef3f86babb7978ed6bc62f1723bc377"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/scripts/plan_from_brief.py",
+      "bytes": 9980,
+      "sha256": "2d00187b5555774e0a4525a2144d9afa7d8a4a205011d8c88a73e8713468ca32"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/scripts/sw_execution_outline.py",
+      "bytes": 4281,
+      "sha256": "3dc642c65dbd22411a1619f427d4caeeaffc10fae9c0776afddab90470f29561"
+    },
+    {
+      "path": "solidworks-automation/subskills/solidworks-vibecad/SKILL.md",
+      "bytes": 4239,
+      "sha256": "b5ad7600d19cf448442f63d031bf558fe2575f09d0bcf3d8e534bc7c0b482471"
+    },
+    {
+      "path": "solidworks-automation/SUBSKILLS.md",
+      "bytes": 3597,
+      "sha256": "4883fd1a85f8877cecf3525e57f977b146c58dc9e4290f8d095fb76d3201938e"
+    },
+    {
+      "path": "solidworks-automation/tests/autocad_week4_drawing_regression.py",
+      "bytes": 11097,
+      "sha256": "a531bcfc7aa8f4910e9fe90e0f734b73389af8d3812d520b202939a4606cbec8"
+    },
+    {
+      "path": "solidworks-automation/tests/cad_studio_weekly_regression.py",
+      "bytes": 2520,
+      "sha256": "95abf8cc08945c2ca83985d5a0332658b587eb4ff0a8574e761d3f7afd8832c2"
+    },
+    {
+      "path": "solidworks-automation/tests/calculix_nonlinear_convergence_regression.py",
+      "bytes": 3472,
+      "sha256": "2cb354224f44a50b7044404865bab43b54512288dce241cd5b2135872f8eba88"
+    },
+    {
+      "path": "solidworks-automation/tests/calculix_nonlinear_regression.py",
+      "bytes": 6155,
+      "sha256": "51f45ff44607211b1c2fdb2351e4b2a6c9cbda0de420506bf346a81cde0d2b5b"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_add_component_regression.py",
+      "bytes": 5812,
+      "sha256": "36fe94694ce1771b301e632c3352406b845d5fb7ab97814c09174bc8ec9a5614"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_appearance_regression.py",
+      "bytes": 3972,
+      "sha256": "56d2952c16cb607b0b7e9a6f7d12450cb012b4195653eac8fbed042c89590386"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_loadfile4_import_regression.py",
+      "bytes": 4155,
+      "sha256": "079e4030a4ce0f967023a4b7699db65f9a46fce3a2b6acd5b8c05210d1dc0c1c"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_sketch_selection_regression.py",
+      "bytes": 6878,
+      "sha256": "6793a3d0473fb02ae6f53380780801f4adb6ff94a7c682e25576e9fb45b36706"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_week3_delivery_regression.py",
+      "bytes": 14757,
+      "sha256": "be9d7a130503855f59c5f5ee3bffdbb2c4a6dc07427a3834f568a621de61f245"
+    },
+    {
+      "path": "solidworks-automation/tests/solidworks_week4_drawing_regression.py",
+      "bytes": 9365,
+      "sha256": "4f70a1e0cedfda831dcd9e0dcc15518991fce6c472cb9dfede6df63eb7e8f29a"
+    },
+    {
+      "path": "solidworks-automation/tests/test_acad_dotnet_preflight.py",
+      "bytes": 9083,
+      "sha256": "cde3f9589aa6ed1d3aa75538ee8d5003c493e022f82c77a8e3a468adb85e86c0"
+    },
+    {
+      "path": "solidworks-automation/tests/test_acad_dotnet_regression.py",
+      "bytes": 3664,
+      "sha256": "153252e7d557926bae4b289b065a0b7c7e436f9934698f8519cd85cab5a0f03c"
+    },
+    {
+      "path": "solidworks-automation/tests/test_acad_headless.py",
+      "bytes": 2735,
+      "sha256": "1ae8e65a30f4a39bd727dfb33a3a39fa134c082c7e06f983a1f419007f7ba774"
+    },
+    {
+      "path": "solidworks-automation/tests/test_acad_script_backend.py",
+      "bytes": 1012,
+      "sha256": "b314a8dd4d64a016d62477bc478d966db60f4df31b8385108c6f020cc2c081fe"
+    },
+    {
+      "path": "solidworks-automation/tests/test_acad_session.py",
+      "bytes": 8737,
+      "sha256": "0046e560cf3f8e17bc48e4458591eaf1eb0eb6f90e4c55df6a35b61958cd58fa"
+    },
+    {
+      "path": "solidworks-automation/tests/test_advanced_geometry.py",
+      "bytes": 5394,
+      "sha256": "8607b03729b7d8c764019be7febca79cf5f816139a7184f50f61fa4359103cf0"
+    },
+    {
+      "path": "solidworks-automation/tests/test_advanced_geometry_ocp.py",
+      "bytes": 7517,
+      "sha256": "fffc16d35a4bd84a48e1361b552d414b5ba8caddd506bcfe4f8335e7ebcfb9e5"
+    },
+    {
+      "path": "solidworks-automation/tests/test_advanced_surface_ocp.py",
+      "bytes": 11870,
+      "sha256": "9b25f2af89a42f8c2bb04af8cf89a3e7f740fd8cb405ea46026160eabc649613"
+    },
+    {
+      "path": "solidworks-automation/tests/test_agent_providers.py",
+      "bytes": 9748,
+      "sha256": "3f9b59d56c1f7e631185eb7e1e457df8531d5dbe75d52fe776c20148c4d2a270"
+    },
+    {
+      "path": "solidworks-automation/tests/test_cad_core_contracts.py",
+      "bytes": 2431,
+      "sha256": "3f7e550a836b6e694835987dd90dabe45c88a9c98c73b010da2265104b641849"
+    },
+    {
+      "path": "solidworks-automation/tests/test_cad_reliability.py",
+      "bytes": 9248,
+      "sha256": "2417421814c655a92d2b4f55729d38f2b84471ed9d1d5bf0b7b54745354e75b7"
+    },
+    {
+      "path": "solidworks-automation/tests/test_cad_studio_cli.py",
+      "bytes": 9700,
+      "sha256": "5af856fbc0846ad463a461c87d18f3e2c22e6cb469eefec2c474fbaa421fccc5"
+    },
+    {
+      "path": "solidworks-automation/tests/test_cad_studio_weekly_regression.py",
+      "bytes": 663,
+      "sha256": "0a8ca44bcad21ce9405e0a24897015f1b74b88abfae6ea70fab140b27d763969"
+    },
+    {
+      "path": "solidworks-automation/tests/test_delivery_compare.py",
+      "bytes": 1530,
+      "sha256": "1b632f6dc9d4911ece064bdf8bfcf65847ee9e895d48b07a5a475642e668ac86"
+    },
+    {
+      "path": "solidworks-automation/tests/test_desktop_mock_runner.py",
+      "bytes": 1128,
+      "sha256": "3442f0e45e54c4815c4043272445181ee24653c49630c9fa016374be6f11e2b5"
+    },
+    {
+      "path": "solidworks-automation/tests/test_dfm_queue_worker.py",
+      "bytes": 1932,
+      "sha256": "0fb507b34c8da4ed65a5a3e5dab9e04ee6cdc473d39fe80ef54694ec97e9d74c"
+    },
+    {
+      "path": "solidworks-automation/tests/test_dfm_review.py",
+      "bytes": 20710,
+      "sha256": "287db216c8839ac31436ed221ba34dfe6c5c98f51ba0355ed63572596719bc14"
+    },
+    {
+      "path": "solidworks-automation/tests/test_domain_evidence_status.py",
+      "bytes": 638,
+      "sha256": "b9d4158f567ec13d02095bed2619059407c0f0ddb89c72e9ec534abee752af92"
+    },
+    {
+      "path": "solidworks-automation/tests/test_dxf_preview_scene.py",
+      "bytes": 1591,
+      "sha256": "353a42f8075ac613f12d4270d77cfa5eff0df3bf75cef21d8882e2d467f07105"
+    },
+    {
+      "path": "solidworks-automation/tests/test_engineering_orchestrator.py",
+      "bytes": 8567,
+      "sha256": "b9cfae69ac07de2e7843cf1b4deed79f7129df7e47598e42eeb95c2718b094b8"
+    },
+    {
+      "path": "solidworks-automation/tests/test_fea_analysis.py",
+      "bytes": 19968,
+      "sha256": "b16be0b7f9794a22d8e7fd7f8121830bce0a7b8f9303451a2609b09a3d1b6917"
+    },
+    {
+      "path": "solidworks-automation/tests/test_fea_convergence.py",
+      "bytes": 6178,
+      "sha256": "04b347353d5d89fcc84455be17bd705059a1871ef8f176a4c8909ea4969a6a87"
+    },
+    {
+      "path": "solidworks-automation/tests/test_headless_cad_writer.py",
+      "bytes": 7375,
+      "sha256": "bd716095290948b80f88a68ef31e24c8ce214c79e1000c67c5fcac3ffde1ae8d"
+    },
+    {
+      "path": "solidworks-automation/tests/test_headless_occt_service.py",
+      "bytes": 3015,
+      "sha256": "cc937465bcbff67ceb0b26ec8753d358f9bef503e7a7e65f82423018b8f83910"
+    },
+    {
+      "path": "solidworks-automation/tests/test_job_evidence_fields.py",
+      "bytes": 1513,
+      "sha256": "0eb9e46f00d27c9cf6cbcd94485f74608b694680f58bba95e3a62a4afc80f1c9"
+    },
+    {
+      "path": "solidworks-automation/tests/test_knowledge_retrieval.py",
+      "bytes": 5088,
+      "sha256": "d1316e1e782dff6bce97f6b322596984d7272dea5d2dafdfbcb3c582848da82d"
+    },
+    {
+      "path": "solidworks-automation/tests/test_mcp_headless_open_format.py",
+      "bytes": 7942,
+      "sha256": "60e150fee67a847eee959f61f361606062310847c2d0f266062deee4858bb748"
+    },
+    {
+      "path": "solidworks-automation/tests/test_parametric_resume.py",
+      "bytes": 9332,
+      "sha256": "7d284584656ef090ef5d9a5bdb7496f040ec749da1969c2dbbfcc940fd4b4c72"
+    },
+    {
+      "path": "solidworks-automation/tests/test_release_check.py",
+      "bytes": 2264,
+      "sha256": "3f476faaf2ff3f584c06147b004af2c4ea8765cd20afdcb8a7592af7142d7905"
+    },
+    {
+      "path": "solidworks-automation/tests/test_routing_review.py",
+      "bytes": 8259,
+      "sha256": "ed3276daa1d11aae2caa72c2f528c4968e78a3022399ea8fab3a647c2a839cce"
+    },
+    {
+      "path": "solidworks-automation/tests/test_smart_dimension_policy.py",
+      "bytes": 4392,
+      "sha256": "2b5e694765f3942058336751ee0c0c8940035bb4660052ff502a7e324387305d"
+    },
+    {
+      "path": "solidworks-automation/tests/test_stability_regression.py",
+      "bytes": 311,
+      "sha256": "ebcf51b5b52935f3d43b809bcf574a072075f4c41dec12b9fab318cb698b0d78"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_assembly_aliases.py",
+      "bytes": 682,
+      "sha256": "7acc8cd8c47bd182057819db1891be88ed61926769a606912d981fdcd30054a9"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_assembly_interference.py",
+      "bytes": 1134,
+      "sha256": "1b008d18bc73a043eee057be11d43add1c6b00ae151147acdb42fa1012b190c6"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_batch_export.py",
+      "bytes": 4454,
+      "sha256": "3b9c6b82f0ae2ad69bbcc7a827b5ad70fb284bf6d5de852fed268a9552c083aa"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_bom_traceability.py",
+      "bytes": 758,
+      "sha256": "25f0012d4e0d4c9cbd6a72b18923fa31dfda7e76794960c368c7ca91285446d4"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_capability_probe.py",
+      "bytes": 2028,
+      "sha256": "955b48c2ecf194afb8d295ee1a75da0f469a6d9b807af085c8661a0b806baee4"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_connect_open_document.py",
+      "bytes": 1720,
+      "sha256": "550186c2951db281f6a9442e542f922a4c3c1c019ee1e5811797c7c12da92e4a"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_delivery.py",
+      "bytes": 19653,
+      "sha256": "de05e733380ec36828f803659a040ad736c5914e29385593d5464680370493d4"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_document_data.py",
+      "bytes": 4502,
+      "sha256": "c4601c9eb309952bfcbb5c792994d03f7ebeddd88dfdc1457ff77014bfb5dbe7"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_drawing_structure.py",
+      "bytes": 20158,
+      "sha256": "9a58150a3c2944d73909aac85e4bada6292638ff35bfbe398419b85223002fb2"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_entity_reference.py",
+      "bytes": 1468,
+      "sha256": "90203266809cc50026143ebdc641da60a9bec938befa7c77da3ac8cf6c46cba5"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_hole_features.py",
+      "bytes": 4343,
+      "sha256": "dd2fa6da3c66c81b3ef0d9893c70295ae30233234578b2bfcb292af35f88eefd"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_motion_audit.py",
+      "bytes": 3667,
+      "sha256": "2fc71c8a8c802111f906e51228ac8e78c5e9bf6a93e9c4501e28fb5f3f97f292"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_part_sketch_selection.py",
+      "bytes": 4197,
+      "sha256": "2a61adc686b0d0d810da2c3edf37924f8ef229279b6c632500931c5e4ee017ed"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_review_geometry.py",
+      "bytes": 4955,
+      "sha256": "ecb18162a97830562e8c0ac8072b56354adde028a619cd00699c4a2c1c285258"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_review_pdf.py",
+      "bytes": 1920,
+      "sha256": "648e6ada078cefb3ae5ee63df68a948cc903f9be72dde6107a750b5d190632c7"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sync_bundled_skill.py",
+      "bytes": 1907,
+      "sha256": "070cc0487d0b1e795f767883b1cc8461055bc0ff0f64d7b8f8124a3875a5663d"
+    },
+    {
+      "path": "solidworks-automation/tests/test_workbench_queue_worker.py",
+      "bytes": 50360,
+      "sha256": "8a0c11f4a0cff3b5ed35701c811d9cce324d6f7563f72fdf2d2d3bc840980f8e"
+    },
+    {
+      "path": "UPSTREAM.md",
+      "bytes": 1973,
+      "sha256": "cb3c05591c791b083ccad0d02e3dcb47057f69dea8b62fb61480b73be3e71dc5"
+    },
+    {
+      "path": "Verify-Package.ps1",
+      "bytes": 1137,
+      "sha256": "4bd3e1bf82185a863eefb5103cff184844779291e1ba60eede765f42b338f64f"
+    },
+    {
+      "path": "开始使用.md",
+      "bytes": 473,
+      "sha256": "56efaa454f4af5f80fb6657aaf901b9791c84bfba9567fcff3a2ff30432343a2"
+    }
+  ]
+}

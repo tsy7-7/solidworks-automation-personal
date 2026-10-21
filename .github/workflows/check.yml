@@ -1,0 +1,17 @@
+name: Check personal adaptation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  targeted-regression:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest
+      - run: python scripts/validate_skill.py
+        working-directory: solidworks-automation
+      - run: python -m pytest tests/test_smart_dimension_policy.py tests/test_parametric_resume.py tests/test_sw_part_sketch_selection.py -q -p no:cacheprovider
+        working-directory: solidworks-automation

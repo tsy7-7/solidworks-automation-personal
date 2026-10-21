@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.log
+solidworks-automation/examples/validated-smart-dimensions/generated/
