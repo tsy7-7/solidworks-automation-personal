@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install pytest
+      - run: python -m pip install pytest "pywin32>=305" "comtypes>=1.2.0"
       - run: python scripts/validate_skill.py
         working-directory: solidworks-automation
       - run: python -m pytest tests/test_smart_dimension_policy.py tests/test_parametric_resume.py tests/test_sw_part_sketch_selection.py -q -p no:cacheprovider

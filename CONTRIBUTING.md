@@ -5,7 +5,7 @@
 针对性回归（不连接SolidWorks）：
 
 ```powershell
-python -m pip install pytest
+python -m pip install pytest "pywin32>=305" "comtypes>=1.2.0"
 cd solidworks-automation
 python -m pytest tests/test_smart_dimension_policy.py tests/test_parametric_resume.py tests/test_sw_part_sketch_selection.py -q
 python scripts/validate_skill.py

@@ -1,6 +1,6 @@
 {
   "distribution_id": "1.2.0-local-smartdims.20261021",
-  "repository_edition": "2026.10.22",
+  "repository_edition": "2026.10.22.1",
   "source_repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
   "files": [
     {
@@ -10,8 +10,8 @@
     },
     {
       "path": ".github/workflows/check.yml",
-      "bytes": 621,
-      "sha256": "c361561933403645aed29d1a269f3603b9e5edcb4d66575ba56a79d95a03bf02"
+      "bytes": 654,
+      "sha256": "92b7f114510220e97454db5d405b7d3e75ad242d97e237401b96a1a16f7e8560"
     },
     {
       "path": ".gitignore",
@@ -20,13 +20,13 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 917,
-      "sha256": "a5cb863e8159bf14dcd0ce9a8bd3b098d8fab5594668bf7cd7b5b9e2fb6aabfb"
+      "bytes": 1216,
+      "sha256": "39fa2aa68397b752e8a1e9858a401f814557a7f4690d66fa85108f6a3a529e70"
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 1059,
-      "sha256": "9d540beda9421688e96db902d22ec926e5ef696c2a3982fdb3483d483c0708ad"
+      "bytes": 1092,
+      "sha256": "3d7ace11b0b22fdb28050597b77a51cf7974ade43928506fa1fd46ca85477f1e"
     },
     {
       "path": "docs/guide.zh-CN.md",
@@ -95,8 +95,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 151,
-      "sha256": "242a72b45f341b5ae9bd269f7dc417b9039cd2ef485ef5d08b64faffff31e589"
+      "bytes": 153,
+      "sha256": "5addb4d09db9b11806fceca4090e494baeaaefb0017daaa05088efdc46eacf64"
     },
     {
       "path": "Run-Example.ps1",
