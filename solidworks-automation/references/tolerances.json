@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "standards": {
+    "ISO_2768-1": {
+      "name": "ISO 2768-1:1989 一般公差 — 线性和角度尺寸",
+      "description": "未注公差默认等级，常标注为 ISO 2768-m 或 ISO 2768-mK",
+      "url": "https://www.iso.org/standard/15619.html",
+      "linear_tolerances_mm": {
+        "fine_f": {
+          "0.5_3": 0.05,
+          "3_6": 0.05,
+          "6_30": 0.1,
+          "30_120": 0.15,
+          "120_400": 0.2,
+          "400_1000": 0.3,
+          "1000_2000": 0.5
+        },
+        "medium_m": {
+          "0.5_3": 0.1,
+          "3_6": 0.1,
+          "6_30": 0.2,
+          "30_120": 0.3,
+          "120_400": 0.5,
+          "400_1000": 0.8,
+          "1000_2000": 1.2
+        },
+        "coarse_c": {
+          "0.5_3": 0.2,
+          "3_6": 0.5,
+          "6_30": 0.5,
+          "30_120": 0.8,
+          "120_400": 1.2,
+          "400_1000": 2.0,
+          "1000_2000": 3.0
+        },
+        "very_coarse_v": {
+          "0.5_3": null,
+          "3_6": 0.5,
+          "6_30": 1.0,
+          "30_120": 1.5,
+          "120_400": 2.5,
+          "400_1000": 4.0,
+          "1000_2000": 6.0
+        }
+      },
+      "angular_tolerances_degrees": {
+        "fine_f": {"10_50": 1, "50_120": 0.5, "120_400": 0.3, "400_": 0.2},
+        "medium_m": {"10_50": 1, "50_120": 0.5, "120_400": 0.3, "400_": 0.2},
+        "coarse_c": {"10_50": 1.5, "50_120": 1, "120_400": 0.5, "400_": 0.3},
+        "very_coarse_v": {"10_50": 3, "50_120": 2, "120_400": 1, "400_": 0.5}
+      },
+      "usage": "CNC 加工件默认用 m（中等），高精度用 f，粗加工或铸件用 c 或 v",
+      "sources": ["https://www.haizol.com/blog/iso-2768-tolerance", "https://www.cnclathing.com/guide/general-tolerances-for-linear-and-angular-dimensions-iso-2768-tolerance-chart-pdf-cnclathing"]
+    },
+    "GB_T_1804": {
+      "name": "GB/T 1804-2000 一般公差 未注公差的线性和角度尺寸的公差",
+      "description": "中国国家标准，等效 ISO 2768-1，分为 f、m、c、v 四级",
+      "url": "https://www.gb688.cn/bzgk/gb/newGbInfo?hcno=4B6B25377F3DB53EC5B9ABF7E20C3E7E",
+      "note": "数值与 ISO 2768-1 一致，使用方式相同，标注示例 GB/T 1804-m",
+      "sources": ["https://lvshi-kikaikako.com/機械加工の普通公差でjisとgb（自由公差）の対比/", "https://jp.meviy.misumi-ec.com/info/ja/howto/15574/"]
+    },
+    "ISO_286": {
+      "name": "ISO 286 孔轴配合公差（IT 公差带）",
+      "description": "精密配合用，IT01~IT18，数字越小越精密",
+      "common_grades": {
+        "IT6": {"description": "高精密轴承配合", "diameter_6_10_mm": 0.009, "diameter_10_18_mm": 0.011},
+        "IT7": {"description": "精密配合（滑动轴承、导轨）", "diameter_6_10_mm": 0.015, "diameter_10_18_mm": 0.018},
+        "IT8": {"description": "通用配合（螺栓孔、销孔）", "diameter_6_10_mm": 0.022, "diameter_10_18_mm": 0.027},
+        "IT9": {"description": "一般配合", "diameter_6_10_mm": 0.036, "diameter_10_18_mm": 0.043}
+      },
+      "fit_examples": {
+        "H7_g6": {"type": "间隙配合", "application": "滑动轴承、导向", "clearance_typical_mm": 0.01},
+        "H7_k6": {"type": "过渡配合", "application": "定位销、联轴器", "clearance_typical_mm": 0.005},
+        "H7_p6": {"type": "过盈配合", "application": "压入轴承、齿轮", "interference_typical_mm": 0.015}
+      },
+      "usage": "装配件需明确配合时使用，角码螺栓孔通常 H9 或不标（走一般公差）",
+      "sources": ["https://en.wikipedia.org/wiki/ISO_286"]
+    }
+  },
+  "recommended_defaults": {
+    "CNC_machined_aluminum": "ISO 2768-m 或 GB/T 1804-m",
+    "sheet_metal": "ISO 2768-c 或 GB/T 1804-c",
+    "3D_printed": "ISO 2768-c 或更宽",
+    "carbon_fiber_machined": "ISO 2768-m（边缘易崩，实际控制需更严）",
+    "PCB_FR4_machined": "ISO 2768-m"
+  }
+}

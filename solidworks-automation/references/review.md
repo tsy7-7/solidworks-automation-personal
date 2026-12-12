@@ -87,6 +87,8 @@ assert position_checks["status"] == "pass"
 
 注意：圆柱面 B-Rep 可以证明孔径、轴线和圆柱段长度，但不能单独可靠区分盲孔/通孔。盲孔深度、沉头角度和孔型必须与 `sw_hole_features.py` 返回的创建参数证据或特征定义回读交叉验证。
 
+**`run_review()` 不会调用 `validate_hole_positions()`，也不知道参考图里有哪些特征。** 它的 pass/分数只覆盖输出文件、单实体、草图约束和预览非空；`manual_review_required` 恒为 True，不携带信息。孔位与特征清单验收用 `scripts/sw_design_intent.py` 的 `DesignIntent.verify()`（孔位逐项 + 孔总数相等），并要求与来源图并排比对后才能称“符合来源图”。
+
 ## 命令行一键审查
 
 ```bash

@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "description": "典型零件载荷工况模板，FEA 前需用户确认或修改",
+  "load_cases": {
+    "angle_bracket_2060_mounting": {
+      "name": "2060 型材直角角码 — 悬臂安装",
+      "part_type": "angle_bracket",
+      "material_default": "6061-T6",
+      "constraints": [
+        {
+          "name": "底板固定",
+          "type": "fixed",
+          "faces": "底板下表面（安装到型材槽的面）",
+          "description": "模拟 M6 螺栓拧紧固定到 2060 型材"
+        }
+      ],
+      "loads": [
+        {
+          "name": "立板端部拉力",
+          "type": "force",
+          "magnitude_n": 500,
+          "direction": "立板外表面法向（远离底板）",
+          "application": "立板顶部区域分布载荷",
+          "description": "模拟悬挂物重量或外力拉拽"
+        }
+      ],
+      "safety_factor_required": 2.0,
+      "max_deflection_mm": 1.0,
+      "analysis_type": "linear_static",
+      "notes": "常见失效模式：立板根部弯曲、底板孔边开裂、筋根部应力集中",
+      "reference_result": {
+        "material": "6061-T6",
+        "base_52x50x8_wall_30x52x8_no_ribs": {
+          "max_stress_mpa": 180,
+          "max_deflection_mm": 0.8,
+          "verdict": "需加强筋或增厚"
+        }
+      }
+    },
+    "angle_bracket_2060_shear": {
+      "name": "2060 型材直角角码 — 剪切载荷",
+      "part_type": "angle_bracket",
+      "material_default": "6061-T6",
+      "constraints": [
+        {
+          "name": "底板螺栓孔",
+          "type": "bolt_pretension",
+          "faces": "底板 3 个 Ø6.5 孔内表面",
+          "bolt_spec": "M6 螺栓",
+          "pretension_n": 2000,
+          "description": "M6 螺栓 10 Nm 拧紧力矩对应预紧力约 2000 N"
+        }
+      ],
+      "loads": [
+        {
+          "name": "立板平行剪切力",
+          "type": "force",
+          "magnitude_n": 800,
+          "direction": "平行底板，沿长度方向",
+          "application": "立板外表面均布",
+          "description": "模拟横向推拉"
+        }
+      ],
+      "safety_factor_required": 2.0,
+      "analysis_type": "linear_static",
+      "notes": "此工况检查螺栓孔边剪切应力"
+    },
+    "mounting_plate_tension": {
+      "name": "安装板 — 单轴拉伸",
+      "part_type": "flat_plate",
+      "material_default": "7075-T6",
+      "constraints": [
+        {
+          "name": "一端固定",
+          "type": "fixed",
+          "faces": "一端全部面",
+          "description": "夹持端"
+        }
+      ],
+      "loads": [
+        {
+          "name": "对端拉力",
+          "type": "force",
+          "magnitude_n": 1000,
+          "direction": "轴向",
+          "application": "对端面均布",
+          "description": "轴向拉伸"
+        }
+      ],
+      "safety_factor_required": 1.5,
+      "analysis_type": "linear_static",
+      "notes": "检查截面应力和孔周应力集中"
+    },
+    "carbon_fiber_panel_bending": {
+      "name": "碳纤维板 — 四边简支均布载荷",
+      "part_type": "flat_plate",
+      "material_default": "carbon-fiber-quasi-isotropic",
+      "constraints": [
+        {
+          "name": "四边简支",
+          "type": "simply_supported",
+          "faces": "四条边",
+          "description": "允许转动，不允许平动"
+        }
+      ],
+      "loads": [
+        {
+          "name": "均布压力",
+          "type": "pressure",
+          "magnitude_pa": 10000,
+          "direction": "垂直板面",
+          "application": "上表面全部",
+          "description": "模拟气压或堆放物"
+        }
+      ],
+      "safety_factor_required": 3.0,
+      "max_deflection_mm": 2.0,
+      "analysis_type": "linear_static",
+      "notes": "复合材料需检查层间应力和分层风险，本模板仅用于初步评估"
+    }
+  },
+  "usage_instructions": {
+    "step_1": "选择最接近的模板，或复制一个修改",
+    "step_2": "确认材料，如需切换在 materials.json 中查物性",
+    "step_3": "修改载荷大小和约束位置为实际工况",
+    "step_4": "运行 FEA 前让用户确认工况描述",
+    "step_5": "判定准则：max_stress < yield_strength / safety_factor 且 deflection < max_deflection"
+  }
+}

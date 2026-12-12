@@ -84,12 +84,13 @@ def _circle_cut(model, plane_name: str, center: tuple[float, float], diameter: f
 
 def _entry_point_3d(plane_name: str, center: tuple[float, float]) -> tuple[float, float, float]:
     """@brief 把标准基准面的二维坐标映射到入口平面三维点。"""
-    normalized = str(plane_name).strip().lower()
-    if "top" in normalized or "上视" in normalized:
-        return center[0], 0.0, center[1]
-    if "right" in normalized or "右视" in normalized:
-        return 0.0, center[0], center[1]
-    return center[0], center[1], 0.0
+    # 旧实现把上视/右视的草图坐标直接当成同名模型轴，符号和轴都错
+    # （上视草图y=模型-Z，右视草图x=模型-Z、草图y=模型Y）；统一走已验证的映射。
+    try:
+        from .sw_plane_map import sketch_to_model
+    except ImportError:
+        from sw_plane_map import sketch_to_model
+    return sketch_to_model(plane_name, center[0], center[1])
 
 
 def _find_hole_entry_edge(model, plane_name: str, center: tuple[float, float], radius: float, tolerance=1e-6):

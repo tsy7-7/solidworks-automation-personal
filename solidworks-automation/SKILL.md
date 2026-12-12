@@ -4,7 +4,31 @@ description: "SolidWorks CAD 自动化技能，优先覆盖经验证的零件、
 metadata: { "openclaw": { "homepage": "https://github.com/wzyn20051216/solidworks-automation-skill", "os": ["win32"], "requires": { "anyBins": ["python", "py"] } } }
 ---
 
+
 # SolidWorks 自动化技能
+
+## 动手建模前的硬性步骤：设计意图清单（读图/截图/照片类任务必做）
+
+参考图的比例通常不可信，只有**标注值**和**能数出来的特征**可靠。2060 角码因底板孔数读错（3 个读成 2 个）、两端三角筋漏建而返工，后面所有检查都是拿模型和自己的错误设计表比。因此：
+
+1. 先用 `scripts/sw_design_intent.py` 的 `DesignIntent` 列清单：孔数与排布、筋/肋的有无与位置、各尺寸来源 `annotated/counted/derived/estimated/unknown`。
+2. 用 `render_checklist()` 的结果请用户确认；`estimated`/`unknown` 项（如立板高、厚、底孔位置、筋大小）必须向用户要数值或获得“按此估算”的明确同意，用户确认后才 `confirm()` 并 `assert_ready()`。**未确认不得开始建模。**
+   - **只有文字需求、没有参考图时，必须先出示意图再确认。** 用 `scripts/sw_schematic.py`（需 `plotly`）：`preview_from_requirements(...)` 或 `generate_angle_bracket_schematic(plan)` + `generate_angle_bracket_3d(plan)`，输出三视图带尺寸的 HTML 和可旋转的 3D 预览，把路径和清单一起交给用户看。有参考图时也可以用它与原图并排比对。
+3. 常见角码直接用 `scripts/sw_templates.py::plan_angle_bracket()` 取轮廓、孔草图所在基准面和坐标，不要现场推导。
+4. 建模后调用 `intent.verify(collect_geometry_measurements(model))`：孔位逐项比对且孔总数必须相等。**要点：`run_review` 不检查孔位；`pass`/100 分只说明文件存在、单实体、草图完全定义。** 筋等非孔特征另需包围盒/体积前后对比。
+5. 交付前把模型等轴测图与用户给的原图并排，逐项核对孔数、筋、位置，再 `record_visual_comparison(...)`。未记录前对外只能说“B-Rep 与设计清单一致，未对照来源图”，不能说“符合来源图”。
+
+## 标准基准面坐标（禁止现场推矩阵）
+
+草图局部坐标与模型坐标用 `scripts/sw_plane_map.py` 换算（已在 SW2026 本机读取三基准面 `Transform.ArrayData` 验证）：
+
+| 基准面 | 草图 x → 模型 | 草图 y → 模型 | 法向 |
+|---|---|---|---|
+| 前视 | +X | +Y | +Z |
+| 上视 | +X | **−Z** | +Y |
+| 右视 | **−Z** | +Y | +X |
+
+`sketch_to_model(plane, x, y, offset)` / `model_to_sketch(plane, point)` 有往返测试。非标准基准面或自定义平面不在此表内，必须先回读该平面的 `Transform.ArrayData`（16 元素中 [0:3]=x 轴、[3:6]=y 轴、[6:9]=法向、[9:12]=原点）再换算。
 
 本技能所在目录是唯一维护源。将 `SKILL_DIR` / `baseDir` 解析为当前 `SKILL.md` 所在的实际安装目录，不能硬编码分享者的路径，也不能混用其他旧副本的脚本。安装、版本和实测范围见 [分享版说明](SHARE-EDITION.md)。
 
