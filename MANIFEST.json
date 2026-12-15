@@ -1,6 +1,6 @@
 {
   "distribution_id": "1.2.0-local-smartdims.20261021",
-  "repository_edition": "2026.12.12.1",
+  "repository_edition": "2026.12.15.1",
   "source_repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
   "files": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 2819,
-      "sha256": "d025304a2a07253396d148cba19e1a86997826126c8a895b6ae362cbedec41df"
+      "bytes": 3841,
+      "sha256": "5b23f04240e48d99afe33c567c48a8a987735f3d25c074b72bdfaa1adc905b07"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -95,8 +95,8 @@
     },
     {
       "path": "release.json",
-      "bytes": 153,
-      "sha256": "d98fe7131ac428fda1b715cbf23c94bb58be451fb8a59c322a855de281157f57"
+      "bytes": 159,
+      "sha256": "7cb4ba15baea9c823658c78946a2b6d16d84f83e0be5c35cac57fa156c9c19a0"
     },
     {
       "path": "Run-Example.ps1",
@@ -127,6 +127,11 @@
       "path": "solidworks-automation/agents/openai.yaml",
       "bytes": 292,
       "sha256": "8ff7af6b2918dc592a77e034718030b92fed3a91014dcb038835a5f8a386ef1e"
+    },
+    {
+      "path": "solidworks-automation/ai_team/job-full-cli_codex_result.json",
+      "bytes": 109,
+      "sha256": "049339d314a406c4c0295377b0629b3e2c701d6fa696dde97ab240967a7b685a"
     },
     {
       "path": "solidworks-automation/apps/desktop/__init__.py",
@@ -565,8 +570,13 @@
     },
     {
       "path": "solidworks-automation/references/review.md",
-      "bytes": 5222,
-      "sha256": "75d87ab78c7a6a7e903b0c6493b8b884ba2c1605c1c7751c4e56facb2efc0f2f"
+      "bytes": 5734,
+      "sha256": "c6ef3a5e13b5d1e08bf5a11dec621719261d7efe9b7d5faefba1317041fa9472"
+    },
+    {
+      "path": "solidworks-automation/references/structural-design-rules.json",
+      "bytes": 1855,
+      "sha256": "befa75515e2e40396c011a4fba579271f9068e6b97fdeff2bbdd6749d83f42ce"
     },
     {
       "path": "solidworks-automation/references/tolerances.json",
@@ -814,6 +824,11 @@
       "sha256": "1947d5687ff93d3b987d35400ef2953b717d3c28b595603179556192344431f1"
     },
     {
+      "path": "solidworks-automation/scripts/sw_structural_rules.py",
+      "bytes": 19072,
+      "sha256": "70e3d2c4822ebac8411ed6f8d9dca42511eb8c20324a7b17ba682af92f0e59f6"
+    },
+    {
       "path": "solidworks-automation/scripts/sw_templates.py",
       "bytes": 3804,
       "sha256": "e15405de6e93be0519c7b41e505f06790584586d6685081cf1b75a21355edc9a"
@@ -845,8 +860,8 @@
     },
     {
       "path": "solidworks-automation/SKILL.md",
-      "bytes": 36638,
-      "sha256": "8cf3345f8dd0382fae52134ec24a8c8dc15c99d3e981cc13ec222dadebad59c3"
+      "bytes": 38744,
+      "sha256": "2f2bdb2ca586fd00de1a9d895f0a480089d4b162570b824f9690d2528226d4ef"
     },
     {
       "path": "solidworks-automation/subskills/autocad-automation/dotnet/CadStudio.AutoCAD2024/CadStudio.AutoCAD2024.csproj",
@@ -1362,6 +1377,11 @@
       "path": "solidworks-automation/tests/test_sw_schematic.py",
       "bytes": 1316,
       "sha256": "64cedb177b973b32c2454d2d17b6a6da0395682a45774aa1b1df00c6b181001d"
+    },
+    {
+      "path": "solidworks-automation/tests/test_sw_structural_rules.py",
+      "bytes": 7463,
+      "sha256": "3e471c86221308a7cc6e84e0ac12d81b15498972fd8ee8f62c6db35b1f7f6f44"
     },
     {
       "path": "solidworks-automation/tests/test_sync_bundled_skill.py",

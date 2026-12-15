@@ -1,0 +1,46 @@
+{
+  "schema": "structural-design-rules/1",
+  "units": "mm",
+  "scope": "受力零件（连杆、曲柄、耳片、支架、销轴），尤其是 FDM 打印件。数值以已验证可用的灵巧手手指驱动段 V3.1 为下限基准，对照组为全部断裂的 Finger_Restored。",
+  "calibration": {
+    "baseline_ok": "V3.1 手指装配：连杆厚 2.0、宽 4~5、孔 Φ2.6、孔边肉 1.2~1.35；销轴实心 Φ2.8/Φ6；基座 MCP支架 1908 mm³",
+    "baseline_failed": "Finger_Restored：连杆/曲柄厚 1.2~1.35、孔边肉 0.56~0.88、PivotPin 空心壁厚 0.34、Index_Dowel Φ0.7、Clevis_Hook 长厚比 32、基座 579 mm³、红框内约 20 件"
+  },
+  "rules": {
+    "plate_thickness": {
+      "title": "受力板件厚度",
+      "min_mm": 2.0,
+      "applies_to": "plate"
+    },
+    "hole_ligament": {
+      "title": "孔边肉厚（孔壁到最近外缘）",
+      "min_ratio_of_diameter": 0.5
+    },
+    "pin": {
+      "title": "销轴",
+      "solid": true,
+      "min_diameter_mm": 2.8,
+      "print_orientation": "横卧打印（轴线平行于热床）"
+    },
+    "slenderness": {
+      "title": "长细比（最长尺寸 / 最小截面尺寸）",
+      "warn_above": 15,
+      "fail_above": 25
+    },
+    "internal_fillet": {
+      "title": "内角圆角",
+      "min_radius_ratio_of_thickness": 0.5,
+      "min_radius_mm": 1.0,
+      "exempt": "配合面、销孔安装面；空间放不下时须逐条声明理由"
+    },
+    "min_feature": {
+      "title": "最小可成形特征",
+      "min_mm": 0.8,
+      "basis": "2 × 0.4 mm 喷嘴"
+    }
+  },
+  "manual_rules": {
+    "pin_support": "销轴装在主体块上或两侧支撑，不挑在细耳片上；耳片根部圆角或加筋。",
+    "load_path": "传力链零件尽量合并，少一个关节就少一处间隙和断点；对比参考设计的零件数。"
+  }
+}

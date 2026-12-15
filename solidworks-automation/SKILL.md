@@ -18,6 +18,30 @@ metadata: { "openclaw": { "homepage": "https://github.com/wzyn20051216/solidwork
 4. 建模后调用 `intent.verify(collect_geometry_measurements(model))`：孔位逐项比对且孔总数必须相等。**要点：`run_review` 不检查孔位；`pass`/100 分只说明文件存在、单实体、草图完全定义。** 筋等非孔特征另需包围盒/体积前后对比。
 5. 交付前把模型等轴测图与用户给的原图并排，逐项核对孔数、筋、位置，再 `record_visual_comparison(...)`。未记录前对外只能说“B-Rep 与设计清单一致，未对照来源图”，不能说“符合来源图”。
 
+## 受力零件结构规则（打印件、连杆、支架、销轴必做）
+
+灵巧手手指驱动段复盘：同一功能，skill 生成的版本整段断裂，用户手改的版本可用。差别全在结构——连杆 1.2 mm 对 2.0 mm、孔边肉 0.56~0.88 对 1.2~1.35、空心细销、长厚比 32 的细长杆、无内圆角的小基座。**分数和“能打开”不代表结构能受力。** 数值见 [结构规则表](references/structural-design-rules.json)，以可用版为下限。
+
+1. **受力板件厚度 ≥ 2.0 mm**；孔边肉（孔壁到最近外缘）**≥ 0.5 × 孔径**。
+2. **销轴实心、Φ ≥ 2.8 mm**，交付说明写明横卧打印（轴线平行热床）。
+3. **长细比**（最长尺寸 / 最小截面尺寸）> 15 警告，> 25 不通过。
+4. **所有内角圆角 r ≥ max(0.5t, 1.0 mm)**，t 为拐角两侧较薄壁厚；耳片/立板根部、台阶、开窗槽口都算。配合面、销孔安装面可豁免，但须逐条写明理由；空间放不下 r1.0 的窄槽标为需人工复核，不直接判不通过。
+5. **最小可成形特征 ≥ 0.8 mm**（2 × 0.4 mm 喷嘴），低于此值无法成形。
+6. 两条人工项必须逐项确认后才算完成：**销轴装在主体块上或两侧支撑，不挑在细耳片上**；**传力链零件尽量合并**，并与参考设计的零件数对比。
+
+判定与实测：
+
+```python
+from sw_structural_rules import measure_assembly, check_assembly, confirm_manual, render_report
+
+measurements = measure_assembly(asm, include=["连杆", "支架", "销"])   # 只读，不保存不重建
+report = check_assembly(measurements, reference_part_count=8)
+confirm_manual(report, "pin_support", "销轴均装在主体块上")
+print(render_report(report))   # status: pass / pass_with_warnings / manual_pending / fail
+```
+
+单零件用 `measure_document(model)` + `check_part(...)`。豁免尖内角传 `exempt_corners={序号: 理由}`。测量失败或测不到的量判 `warning`，不能当通过。判定逻辑有无 CAD 回归测试；B-Rep 测量本身只在 SolidWorks 里跑过两个实测装配体。
+
 ## 标准基准面坐标（禁止现场推矩阵）
 
 草图局部坐标与模型坐标用 `scripts/sw_plane_map.py` 换算（已在 SW2026 本机读取三基准面 `Transform.ArrayData` 验证）：
