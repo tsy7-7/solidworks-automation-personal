@@ -1,6 +1,6 @@
 {
   "distribution_id": "1.2.0-local-smartdims.20261021",
-  "repository_edition": "2026.12.15.1",
+  "repository_edition": "2026.12.15.2",
   "source_repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
   "files": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 3841,
-      "sha256": "5b23f04240e48d99afe33c567c48a8a987735f3d25c074b72bdfaa1adc905b07"
+      "bytes": 4496,
+      "sha256": "9cf73c398bc15d027fd39c43e763b31d3eefd5a5feb110d2b643042d02fd8fb0"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "docs/guide.zh-CN.md",
-      "bytes": 20304,
-      "sha256": "de34e5ea01431ac041081db2d99a5973c5c50fe774fc263dbb2a5e5d30c4eb3e"
+      "bytes": 22760,
+      "sha256": "7a2b1ea8af8f851f130fed21690687ed3a6fffdc4a86e73fa2470124786587fe"
     },
     {
       "path": "docs/images/02_EqualEdges_Square.png",
@@ -90,13 +90,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4189,
-      "sha256": "e6701998e271a710d3049021b43f233225955026cbbd8329c8fdc52375f9c735"
+      "bytes": 4391,
+      "sha256": "0b7cd76ca313f55f1213927647184c0b319135cb93989d2e96d3f188426053ff"
     },
     {
       "path": "release.json",
       "bytes": 159,
-      "sha256": "7cb4ba15baea9c823658c78946a2b6d16d84f83e0be5c35cac57fa156c9c19a0"
+      "sha256": "1f2b096d23d3e189356894cab95fdd451752f4b7d2c0631125752057f1a2b764"
     },
     {
       "path": "Run-Example.ps1",

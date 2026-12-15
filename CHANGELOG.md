@@ -1,5 +1,11 @@
 # 改动记录
 
+## 2026.12.15.2 — 文档补齐版本与结构规则说明
+
+- 根 `README.md` 增加“版本与更新”入口，指向 Releases 与 CHANGELOG；此前仓库的 Releases 页面只到 2026.10.22.1，最新两个标签没有对应 Release。
+- `docs/guide.zh-CN.md`：开头补各版本解决什么问题、新版包含旧版全部内容；第 7 节增加受力件的结构检查（板厚、孔边肉、销轴、长细比、内角圆角、最小特征，含两条人工项）；第 9 节模块表补 `sw_design_intent.py`、`sw_plane_map.py`、`sw_structural_rules.py`；第 10 节补版本查询与回退方式。
+- 代码与规则数值未变。
+
 ## 2026.12.15.1 — 受力零件结构规则
 
 - 新增 `scripts/sw_structural_rules.py` 与 `references/structural-design-rules.json`：板厚 ≥2.0、孔边肉 ≥0.5d、销轴实心 Φ≥2.8、长细比 >15 警告 >25 不通过、内角圆角 r≥max(0.5t,1.0)、最小特征 ≥0.8，外加两条人工项（销轴支撑方式、传力链零件数）。判定与 B-Rep 实测同模块，`measure_assembly` 只读，不保存不重建。

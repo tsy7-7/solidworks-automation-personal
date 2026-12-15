@@ -2,7 +2,15 @@
 
 面向有基本机械制图知识、希望用 AI 辅助 SolidWorks 建模的使用者。读完本文，你应该能说明这套工具如何工作，配置本机环境，用自然语言创建和修改一个参数化零件，并判断结果是否可靠。
 
-本文由 tsy7-7 基于上游 MIT 项目 solidworks-automation-skill 的个人优化版整理，结合 2026-10-21 的 SolidWorks 2026 实测案例；来源和改动范围见仓库根目录 UPSTREAM.md。示例中的尺寸单位均为 mm，角度明确标注为度。基础建模案例已经实跑；更复杂的能力需要按安装包中的 capabilities.yaml 核对。
+本文由 tsy7-7 基于上游 MIT 项目 solidworks-automation-skill 的个人优化版整理，结合 2026-10-21 到 2026-12-15 的 SolidWorks 2026 实测案例；来源和改动范围见仓库根目录 UPSTREAM.md，逐版本改动见 [CHANGELOG.md](../CHANGELOG.md)。示例中的尺寸单位均为 mm，角度明确标注为度。基础建模案例已经实跑；更复杂的能力需要按安装包中的 capabilities.yaml 核对。
+
+各版本解决的是不同层次的问题，按需取用最新版即可（新版包含旧版的全部内容）：
+
+| 版本 | 解决什么 |
+|---|---|
+| 2026.10.22 / .1 | 把建模习惯固定下来：智能尺寸、相等/同心、局部基准、镜向阵列、失败续建 |
+| 2026.12.12.1 | 防止读图读错：设计意图清单、基准面坐标表、无参考图时的三视图预览 |
+| 2026.12.15.1 | 防止做出来就断：受力零件的结构规则，板厚、孔边肉、销轴、长细比、内角圆角 |
 
 ## 1. 先理解它在做什么
 
@@ -241,6 +249,19 @@ codex mcp list
 
 交付文件各有用途：SLDPRT 保留 SolidWorks 原生特征和参数；STEP 便于几何交换，通常不保留同样的原生特征历史；截图用于快速检查外观和尺寸布局；验证记录说明测了什么。需要正式制造图时，应另行提出 SLDDRW/PDF、视图、公差、基准、材料和技术要求，不能把草图截图直接当作完整制造工程图。
 
+如果这个零件要真正受力——连杆、支架、销轴、打印件——上面这些检查还不够。`run_review()` 只说明文件存在、单实体、草图完全定义、预览非空；灵巧手驱动段的复盘中，它给一个打印后整段断裂的模型打了 100 分。受力件另跑 `solidworks-automation/scripts/sw_structural_rules.py`：
+
+| 检查 | 门槛 |
+|---|---|
+| 受力板件厚度 | ≥ 2.0 mm |
+| 孔边肉（孔壁到最近外缘） | ≥ 0.5 × 孔径 |
+| 销轴 | 实心、Φ ≥ 2.8 mm、横卧打印 |
+| 长细比（最长尺寸 / 最小截面） | > 15 警告，> 25 不通过 |
+| 内角圆角 | r ≥ max(0.5t, 1.0 mm)，t 为拐角两侧较薄壁厚 |
+| 最小可成形特征 | ≥ 0.8 mm（2 × 0.4 mm 喷嘴） |
+
+另有两条必须人工确认：销轴要装在主体块上或两侧支撑，不挑在细耳片上；传力链零件尽量合并。判定结果分 `pass`、`pass_with_warnings`、`manual_pending`、`fail`，`manual_pending` 不算通过。这些数值来自同一功能两个版本的实际对比（可用版与整段断裂版），具体差异见 [CHANGELOG.md](../CHANGELOG.md) 的 2026.12.15.1 一节。
+
 ## 8. 常见问题与处理顺序
 
 | 现象 | 优先检查 | 处理方向 |
@@ -268,7 +289,10 @@ codex mcp list
 | sw_session.py / sw_part_job.py | 同一零件的阶段管理、检查点与续建 |
 | sw_part.py | 草图与基础特征 |
 | sw_parametric.py | 命名驱动尺寸与草图状态验收 |
-| sw_review.py | 特征、几何及预览审查 |
+| sw_review.py | 特征、几何及预览审查；不判断结构能否受力 |
+| sw_design_intent.py | 建模前的设计意图清单，逐项核对孔数与来源 |
+| sw_plane_map.py | 三基准面草图坐标与模型坐标换算 |
+| sw_structural_rules.py | 受力零件结构规则：B-Rep 实测 + 判定，含两条人工项 |
 | capabilities.yaml | 当前能力级别和限制 |
 
 以下是创建智能尺寸的局部示意，假设 model 和 circle 已有效取得；它不是可直接独立运行的完整脚本：
@@ -288,7 +312,9 @@ SW 2026 本次实测中，“相等”使用 `sgSAMELENGTH`，适用于同径圆
 
 ## 10. 版本、来源与后续练习
 
-本文的本地规则来源是维护版本的 SKILL.md、references/parametric-and-resumable-modeling.md、references/part-modeling.md、mcp-server/README.md 和 capabilities.yaml；实例依据 SmartDimension_AllFeatures 原生模型及 native_validation.json。原始项目入口：[solidworks-automation-skill](https://github.com/wzyn20051216/solidworks-automation-skill)。公开版本是否包含本次修订，应以实际文件比对为准。
+本文的本地规则来源是维护版本的 SKILL.md、references/parametric-and-resumable-modeling.md、references/part-modeling.md、references/structural-design-rules.json、mcp-server/README.md 和 capabilities.yaml；实例依据 SmartDimension_AllFeatures 原生模型及 native_validation.json。原始项目入口：[solidworks-automation-skill](https://github.com/wzyn20051216/solidworks-automation-skill)。
+
+想知道手上这版是什么、改了什么：仓库的 [Releases](https://github.com/tsy7-7/solidworks-automation-personal/releases) 页面按版本列出改动摘要和适用场景，[CHANGELOG.md](../CHANGELOG.md) 是完整记录。取用最新版本即可，新版包含旧版全部内容；退回旧版用 `git revert`，不要 `reset --hard` 加 `push --force`。公开版本是否包含某次修订，以实际文件比对为准。
 
 建议学习顺序：先完成一个六孔板，再试一次已有模型改值；理解参数传播后，再尝试方孔镜向和圆周阵列；装配、工程图、复杂曲面等功能应分别阅读对应说明并核对能力等级。`verified` 代表已有特定验证记录，`pilot` 仍需受控复核，`reference_only` 与 `not_implemented` 不能当作稳定执行能力。
 

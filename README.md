@@ -13,6 +13,7 @@
 - **让AI读取：** [solidworks-automation/SKILL.md](solidworks-automation/SKILL.md)。
 - **查看模型和测试：** [综合案例](solidworks-automation/examples/validated-smart-dimensions/README.md)。
 - **了解来源和改动：** [UPSTREAM.md](UPSTREAM.md)、[NOTICE.md](NOTICE.md)、[CHANGELOG.md](CHANGELOG.md)。
+- **版本与更新：** [Releases](https://github.com/tsy7-7/solidworks-automation-personal/releases) 看每个版本改了什么、该用哪个，[CHANGELOG.md](CHANGELOG.md) 看完整改动记录。
 
 ## 我在上游基础上优化了什么
 
