@@ -2,13 +2,27 @@
 
 ## 2026.12.24.1 — 安装接口、工作副本和可调支架
 
-适合修改已有零件、制作直线安装孔列和检查可调机构的用户。旧版自编阵列脚本需要迁移。[查看本版测试与复现命令](docs/VALIDATION.md)。
+以可调相机支架为例，安装孔沿底面法向切入，孔列沿调节方向展开。即使孔径、孔距和孔数都正确，孔也可能打在立面上。本版将安装面的法向、孔列的展开方向和实际孔轴分开核对。
 
-- 已有接口上的垂直直孔传 `mount_normal`，在切除前和实体回读时分别校验。省略参数保留普通孔兼容路径。不能仅凭孔轴确认开口侧。
-- 修改已有零件增加 PartTarget 工作副本检查。语义选择拒绝部分命中；激活后同时核对返回对象和活动文档。撤销旧文档中批量关闭窗口的建议。
-- 迁移说明：旧 `sw_part.linear_pattern` 的 14 个参数与 SW2026 的 10 参数接口不符，现明确拒绝该调用。单向孔列使用 [方向线和种子特征](solidworks-automation/references/complex-hole-features.md)，改传毫米节距。双方向、斜孔仍需另核。
-- 干涉读数无效时停止，单姿态记录独立测量编号；不同档位漏测或复用同一报告时不放行。按需查阅[装拆与工艺](solidworks-automation/references/mount-review.md)，包含工具空间、螺纹、维护、线束、承载和减重取舍。
-- 设计思路参考 [RoboMaster Mechanical Skill](https://github.com/dongnewman/RoboMaster-Mechanical-Skill/tree/7e67f2eb338d354132566a04452cb314732ca573)，实现沿用本项目的 Python 接口。未引入赛规、队内偏好、第三方模型或外部安装脚本。本版通过 205 项离线回归，并核对了 SW2026 类型库。真机写入、连续运动与实际制造仍待验证，能力等级保持原状。
+| 任务 | 改动 |
+|---|---|
+| [修改已有零件](solidworks-automation/references/edit-target.md) | 写入前用 `PartTarget` 核对进程及启动时间、工作副本完整路径、配置、只读和未保存状态。激活后同时核对返回对象与活动文档。重建后按几何特征重新找面，匹配不完整或不唯一时停写。 |
+| [核对安装孔](solidworks-automation/scripts/sw_design_intent.py) | 从指定安装面或配合件独立取得法向。建模前核对草图方向，切除后逐孔检查实际孔轴、孔径和位置。孔轴平行仍需另查开口侧。 |
+| [创建原生单向阵列](solidworks-automation/references/complex-hole-features.md#单向原生线性阵列) | 从一个种子孔和一条方向线创建阵列，回读实例数、节距与翻转状态，再对照实体孔表。 |
+| [检查调节和装拆](solidworks-automation/references/mount-review.md#固定与调节) | 逐档记录干涉结果和独立测量编号。缺少读数、漏测档位或重复提交同一报告时停止验收。另查螺纹啮合、工具空间、拆卸路线和线束余量。 |
+| [选择工艺与减重](solidworks-automation/references/mount-review.md#受力工艺与减重) | 比较标准件、毛坯与装夹次数，在相同材料、支承和载荷条件下比较减重前后的质量与变形。 |
+
+### 旧脚本迁移
+
+旧 `sw_part.linear_pattern` 向 SW2026 的 10 参数接口传入了 14 个参数，新版会在写入前停止。单向等距孔列请改用 `linear_pattern_one_direction`，传入种子特征、真实方向线和以毫米为单位的 `pitch_mm`，再调用 `verify_linear_row`。[查看迁移示例](solidworks-automation/references/complex-hole-features.md#单向原生线性阵列)
+
+在已有安装接口上创建垂直直孔时，显式传入 `mount_normal`。普通孔保留原调用方式。双向阵列和斜孔需单独核验。旧文档中批量关闭窗口的建议已移除。
+
+### 验证与参考
+
+205 项离线测试通过，已核对 SW2026 类型库。新封装的实际写入、连续运动和制造可行性仍待验证，能力等级保持不变。抽检若干档位无法证明全程无干涉。[查看复现步骤](docs/VALIDATION.md)
+
+工作副本保护、装拆和减重方法参考了 [RoboMaster Mechanical Skill](https://github.com/dongnewman/RoboMaster-Mechanical-Skill/tree/7e67f2eb338d354132566a04452cb314732ca573/rm-mechanical-design)。本项目使用现有 Python 接口独立实现了相关检查，无需安装该技能。未引入赛规、队内偏好、第三方模型或外部安装脚本。
 
 ## 2026.12.15.2 — 文档补齐版本与结构规则说明
 

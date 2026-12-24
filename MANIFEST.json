@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 6056,
-      "sha256": "515855af7f009271b7fa84f0c729cbae9b3b08fa6926291c4aa66b5778bbac6f"
+      "bytes": 7359,
+      "sha256": "1d3cbc5ae0b2b040763b6860d73e5cbc63c77a9850739f1c235abcc6e9471457"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -90,8 +90,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 6896,
-      "sha256": "1b742379bd0fa6d97161fed6d70fbdf697fcbb90600c629ad7aa527b5764611c"
+      "bytes": 5794,
+      "sha256": "692001a35caa4d7681108ed451af1fe9692ba26fa27b8c198d1b7a97121bd502"
     },
     {
       "path": "release.json",
