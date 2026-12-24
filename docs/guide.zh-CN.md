@@ -4,13 +4,14 @@
 
 本文由 tsy7-7 基于上游 MIT 项目 solidworks-automation-skill 的个人优化版整理，结合 2026-10-21 到 2026-12-15 的 SolidWorks 2026 实测案例；来源和改动范围见仓库根目录 UPSTREAM.md，逐版本改动见 [CHANGELOG.md](../CHANGELOG.md)。示例中的尺寸单位均为 mm，角度明确标注为度。基础建模案例已经实跑；更复杂的能力需要按安装包中的 capabilities.yaml 核对。
 
-各版本解决的是不同层次的问题，按需取用最新版即可（新版包含旧版的全部内容）：
+下表列出各版本的主要改动。维护旧脚本时，请先核对阵列接口的迁移说明。
 
 | 版本 | 解决什么 |
 |---|---|
 | 2026.10.22 / .1 | 把建模习惯固定下来：智能尺寸、相等/同心、局部基准、镜向阵列、失败续建 |
 | 2026.12.12.1 | 防止读图读错：设计意图清单、基准面坐标表、无参考图时的三视图预览 |
 | 2026.12.15.1 | 防止做出来就断：受力零件的结构规则，板厚、孔边肉、销轴、长细比、内角圆角 |
+| 2026.12.24.1 | 改已有支架前核对工作副本与安装面，单向孔列分开查原生定义和实际孔，调节机构逐档验证装拆。旧向量阵列入口需按[迁移指引](../solidworks-automation/references/complex-hole-features.md)更换。 |
 
 ## 1. 先理解它在做什么
 
@@ -314,7 +315,7 @@ SW 2026 本次实测中，“相等”使用 `sgSAMELENGTH`，适用于同径圆
 
 本文的本地规则来源是维护版本的 SKILL.md、references/parametric-and-resumable-modeling.md、references/part-modeling.md、references/structural-design-rules.json、mcp-server/README.md 和 capabilities.yaml；实例依据 SmartDimension_AllFeatures 原生模型及 native_validation.json。原始项目入口：[solidworks-automation-skill](https://github.com/wzyn20051216/solidworks-automation-skill)。
 
-想知道手上这版是什么、改了什么：仓库的 [Releases](https://github.com/tsy7-7/solidworks-automation-personal/releases) 页面按版本列出改动摘要和适用场景，[CHANGELOG.md](../CHANGELOG.md) 是完整记录。取用最新版本即可，新版包含旧版全部内容；退回旧版用 `git revert`，不要 `reset --hard` 加 `push --force`。公开版本是否包含某次修订，以实际文件比对为准。
+想知道手上这版是什么、改了什么：仓库的 [Releases](https://github.com/tsy7-7/solidworks-automation-personal/releases) 页面按版本列出改动摘要和适用场景，[CHANGELOG.md](../CHANGELOG.md) 是完整记录。新安装优先使用最新版，已有脚本先核对[接口变更](../CHANGELOG.md)；退回旧版用 `git revert`，不要 `reset --hard` 加 `push --force`。公开版本是否包含某次修订，以实际文件比对为准。
 
 建议学习顺序：先完成一个六孔板，再试一次已有模型改值；理解参数传播后，再尝试方孔镜向和圆周阵列；装配、工程图、复杂曲面等功能应分别阅读对应说明并核对能力等级。`verified` 代表已有特定验证记录，`pilot` 仍需受控复核，`reference_only` 与 `not_implemented` 不能当作稳定执行能力。
 

@@ -1,6 +1,8 @@
 # SolidWorks 自动建模优化版：开始使用
 
-本项目可按 MIT 许可证分享，保留原许可证与署名。技能分发标识 `1.2.0-local-smartdims.20261021`；GitHub整理版本 `2026.10.22`；包含完整 skill、安装脚本、原理与配置教程、实测模型和验证记录。下载本仓库的源码ZIP并完整解压，保留 LICENSE。此包是当前本地优化版快照，尚未合并GitHub 2.0.0。
+从 [GitHub Releases](https://github.com/tsy7-7/solidworks-automation-personal/releases) 下载带版本号的安装 ZIP 和对应的 `.sha256` 文件。解压后保留 LICENSE。仓库版本见根目录 `release.json` 的 `release_version`，历史分发标识 `skill_distribution_id` 单独保留。
+
+**从旧版升级**　把已有技能及自定义设置备份到客户端扫描目录以外，核对本地改动后再安装。安装器会拒绝覆盖已有目录。每个客户端只启用一份同名技能。使用旧向量阵列接口的脚本请先阅读[迁移说明](../solidworks-automation/references/complex-hole-features.md)。
 
 ## 1. 准备环境
 
@@ -8,7 +10,17 @@
 
 ## 2. 解压和检查
 
-将ZIP完整解压到长期保留的文件夹。在该文件夹空白处打开 PowerShell：
+先在下载目录打开 PowerShell，校验安装包。下载其他版本时同步修改文件名。
+
+```powershell
+$zip = '.\solidworks-automation-personal-2026.12.24.1.zip'
+$expected = ((Get-Content -LiteralPath "$zip.sha256" -Raw) -split '\s+')[0]
+if ((Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -ne $expected) {
+    throw 'ZIP checksum mismatch'
+}
+```
+
+校验通过后，完整解压 ZIP。在包含 Verify-Package.ps1 的目录中执行以下命令。
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Verify-Package.ps1
@@ -24,9 +36,17 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Verify-Package.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skill.ps1
 ```
 
-默认放到当前用户的 `.agents\skills\solidworks-automation`。目标已存在时停止，不覆盖、不删除；先备份和检查已有版本，或用 `-Destination 'C:\CAD\solidworks-automation'` 选择其他路径。只保留一个启用的维护源；其他客户端需要手动指定实际SKILL.md路径时，不要再复制出互相独立的旧目录。
+Codex 默认安装到当前用户的 `.agents\skills\solidworks-automation`。目标已存在时停止，不覆盖、不删除；先备份和检查已有版本，或用 `-Destination 'C:\CAD\solidworks-automation'` 选择其他路径。如果已在 `.codex\skills` 中安装了旧版，请先备份并移出旧版，避免 Codex 同时发现两份同名技能。
 
-如需一次完成依赖安装、自检和Codex MCP注册，推荐先新建独立Python环境。下例假设已用Python3.10+：
+若使用 Claude Code，可在首次安装时指定它的用户技能目录。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skill.ps1 -Destination "$env:USERPROFILE\.claude\skills\solidworks-automation"
+```
+
+如果 Codex 和 Claude Code 都要使用，请从同一份发布包分别安装。修改已有版本前先检查各自的本机配置。需要交互式设计预览时，在技能使用的 Python 环境中另装 `plotly`。
+
+若希望一次完成文件安装、依赖安装、自检和 Codex MCP 注册，可在首次安装时直接使用下面的命令。先前已经完成文件安装的用户请跳到后面的配置步骤。
 
 ```powershell
 python -m venv "$env:USERPROFILE\.venvs\solidworks-skill"
@@ -36,7 +56,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skill.ps1 -Python 
 
 `-InstallDependencies` 会用该Python安装 requirements.txt；`-RunPreflight` 检查SolidWorks和COM依赖；`-RegisterCodexMcp` 会注册本机stdio工具。已有名为solidworks的MCP配置时会停止，保留原配置。按客户端要求重新加载工具或重启客户端。
 
-如果前面已完成文件安装，不要再向同一目录重复运行安装器。用实际安装目录继续配置即可：
+如果已完成文件安装，请直接用实际安装目录继续配置。下面以 Codex 的默认安装路径为例。若尚未创建虚拟环境，先执行上方的第一条命令。使用 Claude Code 时请替换技能路径并跳过最后一行的 Codex MCP 注册。
 
 ```powershell
 $skillDir = Join-Path $env:USERPROFILE '.agents\skills\solidworks-automation'

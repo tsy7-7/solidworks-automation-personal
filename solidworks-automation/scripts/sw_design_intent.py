@@ -19,12 +19,13 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 try:
-    from .sw_plane_map import sketch_to_model
+    from .sw_plane_map import parallel_axes, plane_axes, sketch_to_model
 except ImportError:
-    from sw_plane_map import sketch_to_model
+    from sw_plane_map import parallel_axes, plane_axes, sketch_to_model
 
 SOURCES = ("annotated", "counted", "derived", "estimated", "unknown")
 NEEDS_CONFIRMATION = ("estimated", "unknown")
+_NOT_APPLICABLE = object()
 
 
 class IntentNotReady(RuntimeError):
@@ -56,10 +57,12 @@ class DesignIntent:
         self.items.append(IntentItem(item_id, kind, text, source, dict(data)))
         return self
 
-    def add_holes(self, item_id, text, source, *, plane, diameter_mm, centers_mm, offset_mm=0.0):
-        """孔组：plane 为标准基准面名；centers_mm 是该面草图坐标 [(x, y), ...]。"""
+    def add_holes(self, item_id, text, source, *, plane, diameter_mm, centers_mm, offset_mm=0.0,
+                  mount_normal=_NOT_APPLICABLE):
+        """接口直孔传独立取得的模型坐标法向，未知传 None。非接口孔省略，兼容原有调用。"""
+        extra = {} if mount_normal is _NOT_APPLICABLE else {"mount_normal": mount_normal}
         return self.add(item_id, "hole", text, source, plane=plane, diameter_mm=float(diameter_mm),
-                        centers_mm=[tuple(map(float, c)) for c in centers_mm], offset_mm=float(offset_mm))
+                        centers_mm=[tuple(map(float, c)) for c in centers_mm], offset_mm=float(offset_mm), **extra)
 
     # ---- 建模前 ----
     def render_checklist(self) -> str:
@@ -70,6 +73,8 @@ class DesignIntent:
             lines += [f"参考图说明：{self.reference_note}", ""]
         for it in self.items:
             lines.append(f"- [{labels[it.source]}] {it.id}: {it.text}")
+            if it.kind == "hole" and "mount_normal" in it.data:
+                lines.append(f"  安装面法向（模型坐标）{it.data['mount_normal']}，拟用草图 {it.data['plane']}")
         total = self.expected_hole_count()
         lines += ["", f"孔总数应为 {total} 个。", "请逐项确认；估算/无依据项请直接给出数值。"]
         return "\n".join(lines)
@@ -88,6 +93,14 @@ class DesignIntent:
         unknown = [it.id for it in self.items if it.source == "unknown"]
         if unknown:
             raise IntentNotReady(f"这些项目没有依据，需先向用户要数值: {unknown}")
+        self._check_mount_normals()
+
+    def _check_mount_normals(self):
+        for it in self.items:
+            if it.kind == "hole" and "mount_normal" in it.data:
+                normal = it.data["mount_normal"]
+                if not parallel_axes(normal, plane_axes(it.data["plane"])[2]):
+                    raise IntentNotReady(f"{it.id} 安装面法向缺失、无效或与直孔草图方向不符，先复核目标面")
 
     # ---- 建模后 ----
     def expected_hole_count(self) -> int:
@@ -95,6 +108,7 @@ class DesignIntent:
 
     def expected_holes(self):
         """转成 sw_review.validate_hole_positions 需要的模型坐标孔表。"""
+        self._check_mount_normals()
         holes = []
         for it in self.items:
             if it.kind != "hole":
@@ -104,6 +118,7 @@ class DesignIntent:
                     "id": f"{it.id}-{index}",
                     "diameter_mm": it.data["diameter_mm"],
                     "position_mm": list(sketch_to_model(it.data["plane"], x, y, it.data["offset_mm"])),
+                    **({"mount_normal": it.data["mount_normal"]} if "mount_normal" in it.data else {}),
                 })
         return holes
 

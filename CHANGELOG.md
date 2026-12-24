@@ -1,5 +1,15 @@
 # 改动记录
 
+## 2026.12.24.1 — 安装接口、工作副本和可调支架
+
+适合修改已有零件、制作直线安装孔列和检查可调机构的用户。旧版自编阵列脚本需要迁移。[查看本版测试与复现命令](docs/VALIDATION.md)。
+
+- 已有接口上的垂直直孔传 `mount_normal`，在切除前和实体回读时分别校验。省略参数保留普通孔兼容路径。不能仅凭孔轴确认开口侧。
+- 修改已有零件增加 PartTarget 工作副本检查。语义选择拒绝部分命中；激活后同时核对返回对象和活动文档。撤销旧文档中批量关闭窗口的建议。
+- 迁移说明：旧 `sw_part.linear_pattern` 的 14 个参数与 SW2026 的 10 参数接口不符，现明确拒绝该调用。单向孔列使用 [方向线和种子特征](solidworks-automation/references/complex-hole-features.md)，改传毫米节距。双方向、斜孔仍需另核。
+- 干涉读数无效时停止，单姿态记录独立测量编号；不同档位漏测或复用同一报告时不放行。按需查阅[装拆与工艺](solidworks-automation/references/mount-review.md)，包含工具空间、螺纹、维护、线束、承载和减重取舍。
+- 设计思路参考 [RoboMaster Mechanical Skill](https://github.com/dongnewman/RoboMaster-Mechanical-Skill/tree/7e67f2eb338d354132566a04452cb314732ca573)，实现沿用本项目的 Python 接口。未引入赛规、队内偏好、第三方模型或外部安装脚本。本版通过 205 项离线回归，并核对了 SW2026 类型库。真机写入、连续运动与实际制造仍待验证，能力等级保持原状。
+
 ## 2026.12.15.2 — 文档补齐版本与结构规则说明
 
 - 根 `README.md` 增加“版本与更新”入口，指向 Releases 与 CHANGELOG；此前仓库的 Releases 页面只到 2026.10.22.1，最新两个标签没有对应 Release。

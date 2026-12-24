@@ -638,18 +638,26 @@ def validate_hole_positions(measurements, expected_holes, position_tolerance_mm=
     """
     @brief 用孔轴线验证期望孔径和孔位，返回逐孔机器验收结果。
 
-    该函数只证明孔径与轴线位置。盲孔深度、通孔状态和沉头类型必须继续使用
+    预期表附 mount_normal 时还要求孔轴与安装面法向平行，不能证明开口侧。
+    盲孔深度、通孔状态和沉头类型必须继续使用
     特征参数回读或创建函数返回的 feature_evidence 交叉验证。
     """
+    try:
+        from .sw_plane_map import parallel_axes
+    except ImportError:
+        from sw_plane_map import parallel_axes
     actual = measurements.get("holes") or []
     checks = []
     used = set()
     for index, expected in enumerate(expected_holes):
         expected_position = expected.get("position_mm") or []
         expected_diameter = float(expected.get("diameter_mm", 0.0))
+        check_normal = "mount_normal" in expected
         best = None
         for actual_index, candidate in enumerate(actual):
             if actual_index in used or len(expected_position) < 3:
+                continue
+            if check_normal and not parallel_axes(expected["mount_normal"], candidate.get("axis")):
                 continue
             diameter_error = abs(float(candidate.get("diameter_mm", 0.0)) - expected_diameter)
             position_error = _axis_distance_mm(expected_position, candidate.get("position_mm") or [], candidate.get("axis") or [])
@@ -667,7 +675,10 @@ def validate_hole_positions(measurements, expected_holes, position_tolerance_mm=
             "actual_diameter_mm": best[2].get("diameter_mm") if best else None,
             "diameter_error_mm": round(best[3], 6) if best else None,
             "position_error_mm": round(best[4], 6) if best else None,
-            "evidence_scope": "B-Rep diameter and axis position only",
+            "evidence_scope": ("B-Rep diameter, axis position and parallelism only" if check_normal
+                               else "B-Rep diameter and axis position only"),
+            **({"mount_normal": expected["mount_normal"],
+                "matched_axis": best[2].get("axis") if best else None} if check_normal else {}),
         })
     return {
         "status": "pass" if checks and all(item["passed"] for item in checks) else "fail",

@@ -4,6 +4,7 @@ SolidWorks 零件建模工具
 """
 from dataclasses import dataclass
 from contextlib import contextmanager
+import math
 
 try:
     from .sw_connect import get_com_member
@@ -709,23 +710,100 @@ def chamfer(model, distance, angle_deg=45):
 
 def linear_pattern(model, feature_name, d1_x, d1_y, d1_z, d1_spacing, d1_count,
                     d2_x=0, d2_y=0, d2_z=0, d2_spacing=0, d2_count=1):
-    """
-    线性阵列
+    """旧向量参数不能代替原生方向引用；在改变选择集前明确阻断。"""
+    raise ValueError("请使用 linear_pattern_one_direction，传入方向线、种子特征和毫米节距；双向阵列另核")
 
-    参数:
-        feature_name: 要阵列的特征名称
-        d1_*: 方向1 的方向向量、间距（米）和数量
-        d2_*: 方向2（可选）
+
+def _pattern_inputs(count, pitch_mm, reverse):
+    if type(count) is not int or count < 2 or count > 2147483647:
+        raise ValueError("实例数含种子，至少为 2")
+    if type(pitch_mm) not in (float, int) or not math.isfinite(pitch_mm) or pitch_mm <= 0:
+        raise ValueError("节距必须为有限正数，单位 mm")
+    if type(reverse) is not bool:
+        raise ValueError("请按方向线起终点明确 reverse")
+
+
+def check_linear_definition(feature, *, count, pitch_mm, reverse):
+    """核对原生特征定义，不把此检查当作实体或开口侧验收。"""
+    _pattern_inputs(count, pitch_mm, reverse)
+    if feature is None or get_com_member(feature, "GetTypeName2") != "LPattern":
+        raise RuntimeError("未找到原生 LPattern 特征")
+    definition = get_com_member(feature, "GetDefinition")
+    number = definition.D1TotalInstances
+    pitch = definition.D1Spacing * 1000.0
+    flipped = definition.D1ReverseDirection
+    if (number != count or not math.isclose(pitch, pitch_mm, rel_tol=0, abs_tol=1e-6)
+            or flipped is not reverse):
+        raise RuntimeError(f"阵列定义回读不符：数量 {number}，节距 {pitch} mm，反向 {flipped}")
+    return {"instances": number, "pitch_mm": pitch, "reverse": flipped}
+
+
+def linear_pattern_one_direction(seed, direction, *, count, pitch_mm, reverse, check_target):
+    """单向原生特征阵列。check_target 每次须返回同一个已核验的可写零件。
+
+    仅处理已保存的独占零件，调用前先验证种子孔。失败保留现场，不重放。
     """
-    _select_by_id(model.Extension, feature_name, "BODYFEATURE", mark=4)
-    return model.FeatureManager.FeatureLinearPattern3(
-        d1_spacing, d2_spacing,
-        d1_count, d2_count,
-        False, False,
-        str(d1_x), str(d1_y), str(d1_z),
-        str(d2_x), str(d2_y), str(d2_z),
-        False, False
-    )
+    _pattern_inputs(count, pitch_mm, reverse)
+    if seed is None or direction is None:
+        raise ValueError("需种子特征对象和方向线对象")
+    model = check_target()
+    path = get_com_member(model, "GetPathName")
+    if not path:
+        raise RuntimeError("先保存任务零件检查点")
+
+    def checked():
+        current = check_target()
+        if get_com_member(current, "GetPathName") != path:
+            raise RuntimeError("阵列目标已改变，停写")
+        return current
+
+    manager = model.FeatureManager
+    create = manager.FeatureLinearPattern5
+    if not callable(create):
+        raise RuntimeError("无可用 FeatureLinearPattern5，停写")
+    model.ClearSelection2(True)
+    selections = model.SelectionManager
+    data = get_com_member(selections, "CreateSelectData")
+    data.Mark = 1
+    if not direction.Select4(False, data) or not seed.Select2(True, 4):
+        raise RuntimeError("阵列方向线或种子特征选择失败")
+    if [selections.GetSelectedObjectCount2(mark) for mark in (-1, 1, 4)] != [2, 1, 1]:
+        raise RuntimeError("阵列选择数量或标记错误")
+    checked()
+    feature = create(count, pitch_mm / 1000.0, 1, 0.01, reverse, False,
+                     "", "", False, False, False, False, False, False, True, True,
+                     False, False, 0.0, 0.0, False, False)
+    if feature is None or feature is False:
+        raise RuntimeError("创建结果不明，先检查当前特征树，禁止重放")
+    current = checked()
+    current.ClearSelection2(True)
+    if not current.ForceRebuild3(False):
+        raise RuntimeError("阵列重建失败，保留当前阶段")
+    check_linear_definition(feature, count=count, pitch_mm=pitch_mm, reverse=reverse)
+    return feature
+
+
+def verify_linear_row(feature, intent, measurements, *, group, count, pitch_mm, reverse):
+    """单种子直孔行。按清单的顺序核对步长，再验证整个零件的实际孔表。"""
+    intent.assert_ready()
+    evidence = check_linear_definition(feature, count=count, pitch_mm=pitch_mm, reverse=reverse)
+    rows = [it.data for it in intent.items if it.kind == "hole" and it.id == group]
+    if len(rows) != 1 or "mount_normal" not in rows[0]:
+        raise ValueError("需要唯一的接口孔组及独立法向")
+    points = rows[0]["centers_mm"]
+    if len(points) != count or any(len(p) != 2 for p in points):
+        raise ValueError("单种子孔表必须含每个实例的二维中心")
+    delta = tuple(b - a for a, b in zip(points[0], points[1]))
+    if (not math.isclose(math.hypot(*delta), pitch_mm, rel_tol=0, abs_tol=1e-6)
+            or any(not math.isclose(x, start + i * step, rel_tol=0, abs_tol=1e-6)
+                   for i, p in enumerate(points) for x, start, step in zip(p, points[0], delta))):
+        raise ValueError("设计孔列不满足要求的间距或方向")
+    if measurements.get("errors"):
+        raise RuntimeError("几何回读不完整")
+    result = intent.verify(measurements)
+    if result["overall"] == "fail":
+        raise RuntimeError("实体孔数量、孔位、直径或轴向不符，禁止保存为完成阶段")
+    return {"pattern": evidence, "geometry": result, "scope": "definition_and_holes_only"}
 
 
 def circular_pattern(model, feature_name, axis_name, angle_rad, count, equal_spacing=True):

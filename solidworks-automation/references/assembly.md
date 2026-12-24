@@ -218,21 +218,21 @@ for body in bodies:
 
 Gear Mate 不负责防止齿轮实体穿透；它只建立旋转比例关系。需要几何安全时：
 
-- 用 `InterferenceDetection` 或 GUI 中的干涉检查验证。
+- 每个实际姿态复核配置、约束及重建状态，用 `get_interference_detection` 或 GUI 检查。SW2026 类型库对应 `InterferenceDetectionManager`。先读取干涉对象和计数，最后 `Done()`。读取失败、明细不符或计数为空时停在待复核状态。
 - 用 Limit Angle / Limit Distance 限制行程。
 - 用 Mate Controller 保存几个关键位置并生成 Motion Study 动画。
 
 ```python
-interference = asm.InterferenceDetection
-interference.TreatSubAssembliesAsComponents = False
-interference.TreatCoincidenceAsInterference = False
-interference.Done()
-count = interference.GetInterferenceCount()
+from sw_assembly import get_interference_detection, review_adjustable_mount
+samples[actual_pose] = get_interference_detection(asm)  # 每次定位和重建后各记录一次
+result = review_adjustable_mount(samples, required_poses=planned_poses, checks=checks)
 ```
+
+可调连接按[装拆与工艺复核](mount-review.md)准备 `planned_poses` 与 `checks`。报告只覆盖已核实的姿态。新管理器路径已对照 SW2026 类型库并做离线测试，尚需与实际 GUI 核对。
 
 ## 大型装配体建议
 
 - 超过 20 个零件时，分批生成零件，保存后关闭文档，再统一装配。
 - 添加组件前确认所有路径存在，失败组件要记录清单。
 - 自动化脚本中关闭不必要的图形刷新；最终恢复、重建、导出预览。
-- 文档太多或 COM 报内部错误时，先 `CloseAllDocuments(False)`；仍不稳定再重启 SolidWorks 主进程。
+- 文档过多或 COM 中断时停写，保存诊断和最近成功的检查点。按[现场保护流程](edit-target.md)核对副本；不关闭用户窗口、不强行重启实例。

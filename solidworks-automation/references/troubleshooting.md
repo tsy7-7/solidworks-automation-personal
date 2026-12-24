@@ -599,7 +599,7 @@ ok = apply_component_transform_x(component, 0.1, 0.0, 0.0, deg(30))
 处理顺序：
 
 1. 保存关键输出。
-2. 调用 `sw.CloseAllDocuments(False)` 清理会话。
+2. 停止写入，按[工作副本和目标面](edit-target.md)核对实例、配置和最后成功的保存点，不执行批量关闭。
 3. 分批重新打开必要零件并装配。
 4. 仍不稳定时，让用户确认后重启 `SLDWORKS.exe`。
 5. 脚本内记录失败组件和失败 API，不要只打印“完成”。

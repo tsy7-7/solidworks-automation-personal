@@ -74,4 +74,28 @@ slot = create_semicircular_slot(
 
 - 锥形沉头使用通孔入口圆边的角度/距离倒角。入口边按圆心、半径和基准面位置筛选，不依赖临时边线名称；倒角后仍必须查看剖视图确认入口方向。
 - B-Rep 单独不能可靠区分盲孔和通孔；必须与创建参数或特征定义回读交叉验证。
-- 当前孔阵列按显式孔位逐个建特征，优先保证可审计性；大量规则阵列后续可增加 Linear/Circular Pattern 封装。
+- `create_hole_pattern` 只适合独立孔，不会产生原生阵列。旧 `linear_pattern` 的向量接口无法提供真实方向引用，已在选择前阻断。
+
+## 单向原生线性阵列
+
+适用于**一个直孔种子**的等距安装孔行。先确认接口面、数量（含种子）、节距和行进方向，别把阵列展开方向当成孔轴。用 `intent.add_holes(..., mount_normal=normal)` 按种子到末孔顺序列全，法向取自配合件或已确认安装面；另列出零件的其余孔组。对已确认意图执行 `intent.assert_ready()`。先只切种子，查实体圆柱面、入口侧和草图定义，保存阶段检查点。
+
+下例在独占的、已保存的工作副本上运行。先按[工作副本要求](edit-target.md)建立 target。direction 是本件当前方向线对象，seed 是该种子切除特征。根据线的实际起终点在模型中的方向和预期位移决定 reverse。输入节距单位 mm。切换面或重建后重新取得对象。
+
+```python
+from sw_part import linear_pattern_one_direction, verify_linear_row
+from sw_review import collect_geometry_measurements
+
+opts = dict(count=confirmed_count, pitch_mm=confirmed_pitch_mm, reverse=flip)
+model = session.checked_part(target)
+def current_part():
+    return session.checked_part(target, own_changes=True)
+
+feature = linear_pattern_one_direction(seed, direction, check_target=current_part, **opts)
+evidence = verify_linear_row(feature, intent, collect_geometry_measurements(current_part()),
+                             group=group_id, **opts)
+```
+
+回读原生 LPattern、实例数、节距和翻转状态；核对特征错误、种子归属、孔径和整件孔位。任何一步失败，检查已生成的特征并原位修复，不重复切除。方向线选择标记 1，种子特征标记 4。保存重开后重取特征再验。仍需看剖视图确认孔入口、深度和保留槽，未作来源图对照时 `unverified` 不能改成已交付。
+
+SW2026 Interop 34.0.0.5070 的 FeatureLinearPattern3 只有 10 个参数。旧接口错误地传入 14 个。新路径沿用[综合试件](../examples/validated-smart-dimensions/build_test.py)的 22 参数 FeatureLinearPattern5，第二方向仅一例、占位间距 0.01 m。新封装只通过离线接口模拟，原生真机及版本差异仍需复核。多种子、双方向、不等距与斜孔不套用此流程。

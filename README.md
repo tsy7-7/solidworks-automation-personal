@@ -2,7 +2,27 @@
 
 **这是基于 [wzyn20051216/solidworks-automation-skill](https://github.com/wzyn20051216/solidworks-automation-skill) 的个人习惯优化与中文使用教程，由 [tsy7-7](https://github.com/tsy7-7) 整理维护。上游作者与贡献者保留原有版权；本仓库不是从零开发的 CAD 引擎，也不是上游官方发布。**
 
-主要调整的是草图尺寸和建模习惯：智能尺寸、相等/同心关系、局部基准、镜向/阵列复用，以及同一零件失败后继续建模。目标是让生成的模型更符合个人编辑与读图习惯。
+通过 Python 操作 SolidWorks，创建带驱动尺寸、几何关系和原生特征的零件。任务中断后可以从检查点续建，交付时分别核对草图定义、改参传播和实体几何。
+
+[下载 v2026.12.24.1 安装包](https://github.com/tsy7-7/solidworks-automation-personal/releases/download/v2026.12.24.1/solidworks-automation-personal-2026.12.24.1.zip) · [安装与升级](docs/installation.zh-CN.md) · [更新日志](CHANGELOG.md) · [验证范围](docs/VALIDATION.md)
+
+## v2026.12.24.1 改进了什么
+
+以可调相机支架为例。它的安装孔沿底面法向切入，孔列沿调节方向展开。这两个方向要分开核对。即使孔径、孔距和孔数都正确，孔也可能打在立面上。
+
+| 任务 | 新版怎么处理 |
+|---|---|
+| [改已有零件](solidworks-automation/references/edit-target.md) | 写入前核对工作进程、完整路径、配置和未保存状态。重建后按几何特征重新找面，遇到歧义就停写 |
+| [核对安装孔](solidworks-automation/scripts/sw_design_intent.py) | 先从指定安装面或配合件取得独立法向。建模前核对草图方向，切除后逐孔检查实际孔轴、孔径和位置 |
+| [创建原生单向阵列](solidworks-automation/references/complex-hole-features.md) | 从一个种子孔和一条方向线创建阵列，回读实例数、节距与翻转状态，再对照实体孔表 |
+| [检查调节和装拆](solidworks-automation/references/mount-review.md) | 逐档记录干涉结果。缺少读数、漏测档位、重复提交同一报告都会阻止通过。另查螺纹啮合、工具空间、拆卸路线和线束余量 |
+| 选择工艺与减重 | 先比较标准件、毛坯与装夹次数，再按同一材料、支承和载荷比较减重前后的质量与变形 |
+
+**升级提示**　自编脚本如果使用 `sw_part.linear_pattern`，请按[迁移示例](solidworks-automation/references/complex-hole-features.md)改用 `linear_pattern_one_direction`，传入真实方向线、种子特征和以毫米为单位的节距。旧向量入口会在写入前停止。已有接口直孔需显式提供 `mount_normal`。
+
+**验证范围**　205 项本地离线回归通过，新增调用已对照 SW2026 类型库。新封装仍需在实际 SolidWorks 中复核。孔轴平行不能单独证明开口侧正确，档位抽检也不能证明连续运动无干涉。
+
+本版的工作副本保护、装拆和减重方法参考了 [RoboMaster Mechanical Skill](https://github.com/dongnewman/RoboMaster-Mechanical-Skill/tree/7e67f2eb338d354132566a04452cb314732ca573/rm-mechanical-design)。本项目独立实现了对应检查，不依赖该技能或赛事资料。
 
 ![SW2026综合测试零件](docs/images/all_features_isometric.png)
 
@@ -33,7 +53,7 @@
 
 ## 快速安装
 
-准备 Windows、Python 3.10+、正常安装且可使用的 SolidWorks。下载本仓库源码ZIP并完整解压，在仓库根目录执行：
+准备 Windows、Python 3.10+、正常安装且可使用的 SolidWorks。下载上方的发布包并完整解压，在仓库根目录执行：
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\Verify-Package.ps1
@@ -45,7 +65,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\Install-Skill.ps1
 ## 已验证到什么程度
 
 - 2026-10-21 的SW2026综合试件：5张草图完全定义，7项实际参数修改传播试验及保存重开通过。
-- 现有针对性回归：30项智能尺寸、续建与草图选择测试通过。
+- v2026.12.24.1 的 23 个测试模块共 205 项离线回归通过。复现命令与限制见 [验证记录](docs/VALIDATION.md)。
 - 安装器已验证预演、独立目录安装和拒绝覆盖已有目录。
 - 具体证据与当前仓库检查见 [docs/VALIDATION.md](docs/VALIDATION.md)。
 

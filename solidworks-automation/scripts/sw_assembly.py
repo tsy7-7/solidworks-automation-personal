@@ -713,36 +713,97 @@ def replace_component(asm_model, old_component_name, new_part_path):
     return asm_model.ReplaceComponents2(new_part_path, "", False, 0, True)
 
 
-def get_interference_detection(asm_model):
-    """运行干涉检查并返回可审计报告。"""
+def _interference_sample(asm_model):
+    """SW2026 使用 InterferenceDetectionManager；兼容既有适配器。"""
+    manager = getattr(asm_model, "InterferenceDetectionManager", None)
+    native = manager is not None
+    if not native:
+        manager = asm_model.InterferenceDetection
+    options = {"TreatSubAssembliesAsComponents": False, "TreatCoincidenceAsInterference": False}
+    if native:
+        options.update(IgnoreHiddenBodies=False, ShowIgnoredInterferences=True)
+    previous = {}
     try:
-        interference = asm_model.InterferenceDetection
-        interference.TreatSubAssembliesAsComponents = False
-        interference.TreatCoincidenceAsInterference = False
-        interference.Done()
-        count = int(safe_get_com_member(interference, "GetInterferenceCount") or 0)
+        for name, value in options.items():
+            previous[name] = getattr(manager, name)
+            setattr(manager, name, value)
+            if getattr(manager, name) != value:
+                raise RuntimeError(f"无法设定 {name}")
+        raw = safe_get_com_member(manager, "GetInterferences") if native else None
+        count = safe_get_com_member(manager, "GetInterferenceCount")
+        if type(count) is not int or count < 0:
+            raise RuntimeError("干涉计数缺失或无效")
+        if native and (raw is not None and not isinstance(raw, (tuple, list))
+                       or len(raw or ()) != count):
+            raise RuntimeError("干涉明细与计数不一致")
         items = []
         for index in range(count):
-            try:
-                item = interference.GetInterference(index)
-                items.append({
-                    "index": index,
-                    "name": safe_get_com_member(item, "Name"),
-                    "volume": safe_get_com_member(item, "Volume"),
-                })
-            except Exception as exc:
-                items.append({"index": index, "error": str(exc)})
-        return {
-            "status": "pass" if count == 0 else "warn",
-            "interference_count": count,
-            "items": items,
-            "manual_review_required": count > 0,
-        }
+            item = raw[index] if native else manager.GetInterference(index)
+            label = (", ".join(str(c.Name2) for c in (item.Components or ()))
+                     if native else safe_get_com_member(item, "Name"))
+            items.append({"index": index, "name": label, "volume": safe_get_com_member(item, "Volume")})
+        return count, items
+    finally:
+        try:
+            for name, previous_value in previous.items():
+                setattr(manager, name, previous_value)
+        finally:
+            manager.Done()
+
+
+def get_interference_detection(asm_model):
+    """只评价当前位置。没有有效的非负整数计数时，禁止报告零干涉。"""
+    from uuid import uuid4
+    try:
+        count, items = _interference_sample(asm_model)
+        return {"status": "pass" if count == 0 else "warn", "scope": "single_pose",
+                "sample_id": uuid4().hex, "interference_count": count, "items": items,
+                "manual_review_required": count > 0}
     except Exception as exc:
         return {
             "status": "blocked",
+            "scope": "single_pose",
             "interference_count": None,
             "items": [],
             "manual_review_required": True,
             "error": str(exc),
         }
+
+
+def review_adjustable_mount(samples, *, required_poses, checks):
+    """汇总指定姿态与装拆证据，不移动装配，不推断连续扫掠或可制造性。"""
+    poses = tuple(required_poses)
+    if (isinstance(required_poses, (str, bytes)) or len(poses) < 2
+            or any(not isinstance(p, str) or not p.strip() for p in poses)
+            or len({p.strip() for p in poses}) != len(poses)):
+        raise ValueError("列出至少两个互异的实际档位；连续机构须另列中位和风险姿态")
+    missing, conflicts, repeated = [], [], []
+    seen = set()
+    for pose in dict.fromkeys([*poses, *samples]):
+        report = samples.get(pose) or {}
+        if not isinstance(report, dict):
+            missing.append(pose)
+            continue
+        sample_id = report.get("sample_id")
+        count = report.get("interference_count")
+        if type(count) is int and count > 0:
+            conflicts.append(pose)
+        elif (type(count) is not int or count != 0 or report.get("status") != "pass"
+              or report.get("scope") != "single_pose" or report.get("items") != []
+              or report.get("manual_review_required") is not False or report.get("error")
+              or not isinstance(sample_id, str) or not sample_id.strip()):
+            missing.append(pose)
+        elif sample_id.strip().casefold() in seen:
+            repeated.append(pose)
+        else:
+            seen.add(sample_id.strip().casefold())
+    pending = []
+    for name in ("engagement", "tool_access", "removal", "cable_clearance"):
+        evidence = checks.get(name) or {}
+        if (not isinstance(evidence, dict) or not isinstance(evidence.get("note"), str)
+                or not evidence["note"].strip() or evidence.get("status") not in ("pass", "not_applicable")):
+            pending.append(name)
+    return {"status": "review_required" if not (missing or pending or conflicts or repeated) else "blocked",
+            "scope": "sampled_poses_only", "missing_poses": missing, "conflicts": conflicts,
+            "reused_samples": repeated,
+            "pending_checks": pending, "manual_review_required": True, "continuous_motion_verified": False}

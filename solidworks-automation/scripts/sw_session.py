@@ -84,19 +84,24 @@ class SolidWorksSession:
             from sw_part_job import PartJob
         return PartJob(self, output_path, job_id=job_id, parameters=parameters)
 
+    def checked_part(self, target, *, own_changes=False):
+        """按 PartTarget 指定的实例、路径和配置核验工作副本，不切换活动窗口。"""
+        return target.check(self.sw, own_changes=own_changes)
+
     def activate(self, model):
         """Activate the exact managed document before sketch/feature commands."""
         import pythoncom
         from win32com.client import VARIANT
         errors = VARIANT(pythoncom.VT_BYREF | pythoncom.VT_I4, 0)
         title = str(get_com_member(model, "GetTitle"))
+        path = get_com_member(model, "GetPathName")
         active = self.sw.ActivateDoc3(title, False, 1, errors)  # swDontRebuildActiveDoc
         actual = self.sw.ActiveDoc
-        if (active is None or actual is None or get_com_member(actual, "GetTitle") != title
-                or get_com_member(actual, "GetPathName") != get_com_member(model, "GetPathName")):
+        if (errors.value != 0 or any(doc is None or get_com_member(doc, "GetTitle") != title
+                                    or get_com_member(doc, "GetPathName") != path for doc in (active, actual))):
             raise RuntimeError(f"Cannot activate managed document: {title}")
-        self.model = active
-        return active
+        self.model = actual
+        return actual
 
     def new_assembly(self, template_path=None):
         """新建装配体文档。"""

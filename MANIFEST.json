@@ -1,6 +1,6 @@
 {
   "distribution_id": "1.2.0-local-smartdims.20261021",
-  "repository_edition": "2026.12.15.2",
+  "repository_edition": "2026.12.24.1",
   "source_repository": "https://github.com/wzyn20051216/solidworks-automation-skill",
   "files": [
     {
@@ -20,8 +20,8 @@
     },
     {
       "path": "CHANGELOG.md",
-      "bytes": 4496,
-      "sha256": "9cf73c398bc15d027fd39c43e763b31d3eefd5a5feb110d2b643042d02fd8fb0"
+      "bytes": 6056,
+      "sha256": "515855af7f009271b7fa84f0c729cbae9b3b08fa6926291c4aa66b5778bbac6f"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -30,8 +30,8 @@
     },
     {
       "path": "docs/guide.zh-CN.md",
-      "bytes": 22760,
-      "sha256": "7a2b1ea8af8f851f130fed21690687ed3a6fffdc4a86e73fa2470124786587fe"
+      "bytes": 23040,
+      "sha256": "5c5640abadacce09c1870a6e02d1d386043ef109531822d406a48ae101b40a7c"
     },
     {
       "path": "docs/images/02_EqualEdges_Square.png",
@@ -55,8 +55,8 @@
     },
     {
       "path": "docs/installation.zh-CN.md",
-      "bytes": 4764,
-      "sha256": "d2873cc3c22badfc2e9ea2cd701336597e2b2cb250fb7a61d4b8724bde6d43dc"
+      "bytes": 6091,
+      "sha256": "553ece7fb33923a634add13fca96bd610f25b7990f0c20aab400e956d69d20e2"
     },
     {
       "path": "docs/SHARE-PACKAGE-VALIDATION-20261021.md",
@@ -65,8 +65,8 @@
     },
     {
       "path": "docs/VALIDATION.md",
-      "bytes": 1125,
-      "sha256": "684a0a12085e43622d5fee872267479c423754255c152bce1fa9466f4ca43fd2"
+      "bytes": 3325,
+      "sha256": "b1fed8e2747ea966594e999a561dc812d1ccdef77190aa2f99a1492b0edd5ecf"
     },
     {
       "path": "Install-Skill.ps1",
@@ -90,13 +90,13 @@
     },
     {
       "path": "README.md",
-      "bytes": 4391,
-      "sha256": "0b7cd76ca313f55f1213927647184c0b319135cb93989d2e96d3f188426053ff"
+      "bytes": 6896,
+      "sha256": "1b742379bd0fa6d97161fed6d70fbdf697fcbb90600c629ad7aa527b5764611c"
     },
     {
       "path": "release.json",
-      "bytes": 159,
-      "sha256": "1f2b096d23d3e189356894cab95fdd451752f4b7d2c0631125752057f1a2b764"
+      "bytes": 153,
+      "sha256": "9d989c45526e813041dd8926939fe27ec496c259e6834e509a6c45f90e2f4e82"
     },
     {
       "path": "Run-Example.ps1",
@@ -127,11 +127,6 @@
       "path": "solidworks-automation/agents/openai.yaml",
       "bytes": 292,
       "sha256": "8ff7af6b2918dc592a77e034718030b92fed3a91014dcb038835a5f8a386ef1e"
-    },
-    {
-      "path": "solidworks-automation/ai_team/job-full-cli_codex_result.json",
-      "bytes": 109,
-      "sha256": "049339d314a406c4c0295377b0629b3e2c701d6fa696dde97ab240967a7b685a"
     },
     {
       "path": "solidworks-automation/apps/desktop/__init__.py",
@@ -495,13 +490,13 @@
     },
     {
       "path": "solidworks-automation/references/assembly.md",
-      "bytes": 10241,
-      "sha256": "322744fd36c61535947a05b8625e86c8094913e3e17732a94ee42b270030a382"
+      "bytes": 10801,
+      "sha256": "bad1dc665be937f9d9542107cc6cf941f33d5fb022e2a106ccc82dcd89ce33c0"
     },
     {
       "path": "solidworks-automation/references/complex-hole-features.md",
-      "bytes": 2801,
-      "sha256": "d05f4ee02b81b4963b1dfd96f3964b64fd6bbac5804921a0595e3e75ad6d6a7c"
+      "bytes": 5051,
+      "sha256": "d61cb372618c0e36921045f0defe0d7ad46fb7dab51b11b53e5914faf4ba92e4"
     },
     {
       "path": "solidworks-automation/references/complex-mechanical-routing.md",
@@ -517,6 +512,11 @@
       "path": "solidworks-automation/references/drawing.md",
       "bytes": 9066,
       "sha256": "a9bf1ea62145f060bbcb6b1f66cf98f91c6ea4d87a5331415ca4687527789dd3"
+    },
+    {
+      "path": "solidworks-automation/references/edit-target.md",
+      "bytes": 2600,
+      "sha256": "77149d8b949e67a0d8d45fad08c362ef3d3bc82f2bdc0257e2c351e70158d990"
     },
     {
       "path": "solidworks-automation/references/enterprise-agent-rag.md",
@@ -550,8 +550,13 @@
     },
     {
       "path": "solidworks-automation/references/motion-study.md",
-      "bytes": 6988,
-      "sha256": "01c761f8c28c124aa211ac21808359d07fe89b37cad39b35b0c8773349c5c418"
+      "bytes": 7006,
+      "sha256": "fd15f6a1255c78f3aa3b35f7676fbf1eebf9f3f8232f7a57c506b436034711b5"
+    },
+    {
+      "path": "solidworks-automation/references/mount-review.md",
+      "bytes": 3521,
+      "sha256": "0d706edc48f98faa249c45bc5e39ed6d9b28e6815244b4c41eb583506d7d1ee9"
     },
     {
       "path": "solidworks-automation/references/openclaw.md",
@@ -585,8 +590,8 @@
     },
     {
       "path": "solidworks-automation/references/troubleshooting.md",
-      "bytes": 26789,
-      "sha256": "0a1500caaa8cd92419a6050ecaebdc1a2697bec886b7867437248647f70685ee"
+      "bytes": 26872,
+      "sha256": "ab856b90f5ee585247255f88fe14ffccde86bb705146cbbb75cd3c27060683bd"
     },
     {
       "path": "solidworks-automation/requirements-mesh.txt",
@@ -720,8 +725,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_assembly.py",
-      "bytes": 26309,
-      "sha256": "3c92453c6cebb700356fd639a94c689329b9f0e8e4a64d28ce8bdce21090aa8d"
+      "bytes": 29743,
+      "sha256": "47b56018ed08297240a5cf4b807e4a34a3c01a6232d8b0c76ebcc4cbfedcae62"
     },
     {
       "path": "solidworks-automation/scripts/sw_capability_probe.py",
@@ -740,8 +745,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_design_intent.py",
-      "bytes": 6741,
-      "sha256": "04399b290314d57c11b06b7776e10ac748697d96e64cec713ef7bb4beaefd8da"
+      "bytes": 7753,
+      "sha256": "a02a901155b10eaf99f5b1c6f3cacae1c565f354d7ab8b36c1c7cf16bf0c9876"
     },
     {
       "path": "solidworks-automation/scripts/sw_document_data.py",
@@ -755,8 +760,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_entity_reference.py",
-      "bytes": 3204,
-      "sha256": "10841096283fec9742621ad7d93b9ba2161a4f90dbae7d42a433c52d0a836d1a"
+      "bytes": 3382,
+      "sha256": "459f4fca58a6c6dd4cc748545417b640f3dab01ec3a3bd8c42bf7600c2b41ca8"
     },
     {
       "path": "solidworks-automation/scripts/sw_export.py",
@@ -790,8 +795,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_part.py",
-      "bytes": 24988,
-      "sha256": "eb7833ae5a65e8c8166d4247a1448297090bee5d530070da20c3eb218e06e820"
+      "bytes": 29542,
+      "sha256": "627d9ff5108107c472e27e0ffeb924d40ae6b40a279a0702bcd3a81e73755e0e"
     },
     {
       "path": "solidworks-automation/scripts/sw_part_job.py",
@@ -800,8 +805,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_plane_map.py",
-      "bytes": 2445,
-      "sha256": "6e1924dc05777f92e4df26d39182e4ea093882a5ff8129a4a28a9045d8d584bb"
+      "bytes": 3119,
+      "sha256": "ed56df17fa727f056bebbb6e26d727a3760d0ecc7515bcc9aa811a19b2566a9a"
     },
     {
       "path": "solidworks-automation/scripts/sw_preflight.py",
@@ -810,8 +815,8 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_review.py",
-      "bytes": 46055,
-      "sha256": "7bd7940f8a88c37e071bbe842f4c761c4394660b553d8a45faf2737eabff782b"
+      "bytes": 46678,
+      "sha256": "2aaff283f14211994de01c9e4bb7dac30bc71fd706105d0e8e6aee23b9dabc9e"
     },
     {
       "path": "solidworks-automation/scripts/sw_schematic.py",
@@ -820,18 +825,23 @@
     },
     {
       "path": "solidworks-automation/scripts/sw_session.py",
-      "bytes": 7524,
-      "sha256": "1947d5687ff93d3b987d35400ef2953b717d3c28b595603179556192344431f1"
+      "bytes": 7820,
+      "sha256": "8c0566d7a509e390ee372e87bf00f6cc2c8e3d58a3ce4446257742fd743ef6e4"
     },
     {
       "path": "solidworks-automation/scripts/sw_structural_rules.py",
-      "bytes": 19072,
-      "sha256": "70e3d2c4822ebac8411ed6f8d9dca42511eb8c20324a7b17ba682af92f0e59f6"
+      "bytes": 18638,
+      "sha256": "be6ab876f7380a4d2c037b0595e71b98bc3dfa35ff227726d2183528abeef312"
     },
     {
       "path": "solidworks-automation/scripts/sw_templates.py",
       "bytes": 3804,
       "sha256": "e15405de6e93be0519c7b41e505f06790584586d6685081cf1b75a21355edc9a"
+    },
+    {
+      "path": "solidworks-automation/scripts/sw_write_guard.py",
+      "bytes": 3716,
+      "sha256": "caa56efa3aebaa5af419b454dac215c2de6fbd15ad2449ee22d315a25f0523c5"
     },
     {
       "path": "solidworks-automation/scripts/sync_bundled_skill.py",
@@ -845,8 +855,8 @@
     },
     {
       "path": "solidworks-automation/scripts/validate_skill.py",
-      "bytes": 5323,
-      "sha256": "0b7adc41ce80c943da23aed3cc9b77c1ef409b6287cb40fde380bb51af0e8f34"
+      "bytes": 5489,
+      "sha256": "6c824173994412205b9e1b91bdc0d956207e9062bd5379fbffcaf4c13f7bc27b"
     },
     {
       "path": "solidworks-automation/setup.py",
@@ -860,8 +870,8 @@
     },
     {
       "path": "solidworks-automation/SKILL.md",
-      "bytes": 38744,
-      "sha256": "2f2bdb2ca586fd00de1a9d895f0a480089d4b162570b824f9690d2528226d4ef"
+      "bytes": 41172,
+      "sha256": "0104128b690a294b07dd4f119807c3b6934fc898b06f0baed8af87fd3ebbe5f1"
     },
     {
       "path": "solidworks-automation/subskills/autocad-automation/dotnet/CadStudio.AutoCAD2024/CadStudio.AutoCAD2024.csproj",
@@ -1264,9 +1274,19 @@
       "sha256": "d1316e1e782dff6bce97f6b322596984d7272dea5d2dafdfbcb3c582848da82d"
     },
     {
+      "path": "solidworks-automation/tests/test_linear_row.py",
+      "bytes": 3583,
+      "sha256": "5c79c9302a638098f6d7435da2517c207b504d96accb2eda154687a771c4c3d2"
+    },
+    {
       "path": "solidworks-automation/tests/test_mcp_headless_open_format.py",
       "bytes": 7942,
       "sha256": "60e150fee67a847eee959f61f361606062310847c2d0f266062deee4858bb748"
+    },
+    {
+      "path": "solidworks-automation/tests/test_mount_normal.py",
+      "bytes": 2005,
+      "sha256": "01f39e4f6242ba3bcad6f8216fd5d2947cb9b924ced86750af2dc8d85244d1e9"
     },
     {
       "path": "solidworks-automation/tests/test_parametric_resume.py",
@@ -1300,8 +1320,8 @@
     },
     {
       "path": "solidworks-automation/tests/test_sw_assembly_interference.py",
-      "bytes": 1134,
-      "sha256": "1b008d18bc73a043eee057be11d43add1c6b00ae151147acdb42fa1012b190c6"
+      "bytes": 4544,
+      "sha256": "44fd4f91324af46b4ce5cdc39f9883138b8f054c6433130fe2c613a98a64a1d5"
     },
     {
       "path": "solidworks-automation/tests/test_sw_batch_export.py",
@@ -1380,8 +1400,8 @@
     },
     {
       "path": "solidworks-automation/tests/test_sw_structural_rules.py",
-      "bytes": 7463,
-      "sha256": "3e471c86221308a7cc6e84e0ac12d81b15498972fd8ee8f62c6db35b1f7f6f44"
+      "bytes": 7305,
+      "sha256": "da76c33c75d800c5afa62ca048acd99994c7453688980dcbc342b22b894c825e"
     },
     {
       "path": "solidworks-automation/tests/test_sync_bundled_skill.py",
@@ -1392,6 +1412,11 @@
       "path": "solidworks-automation/tests/test_workbench_queue_worker.py",
       "bytes": 50360,
       "sha256": "8a0c11f4a0cff3b5ed35701c811d9cce324d6f7563f72fdf2d2d3bc840980f8e"
+    },
+    {
+      "path": "solidworks-automation/tests/test_write_guard.py",
+      "bytes": 3743,
+      "sha256": "f9cf376fca81bc146e7e405a1eea3cb398a928b04044a61538f84b9a2a799ca2"
     },
     {
       "path": "UPSTREAM.md",

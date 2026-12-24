@@ -12,6 +12,25 @@ SolidWorks 默认坐标：X 向右，Y 向上，Z 指向屏幕外。
 所有长度单位由调用者保持一致（毫米进毫米出，或米进米出）。
 """
 from __future__ import annotations
+import math
+
+
+def parallel_axes(left, right):
+    """无向轴线平行筛查。沿用同轴孔分组的点积容差，非加工公差。"""
+    def unit(values):
+        if isinstance(values, (str, bytes, dict)):
+            return None
+        try:
+            x, y, z = map(float, values)
+        except (TypeError, ValueError, OverflowError):
+            return None
+        length = math.hypot(x, y, z)
+        if not math.isfinite(length) or length <= 1e-12:
+            return None
+        return (x / length, y / length, z / length)
+
+    a, b = unit(left), unit(right)
+    return a is not None and b is not None and abs(sum(x * y for x, y in zip(a, b))) >= 1 - 1e-5
 
 # 每个平面: (草图x轴的模型方向, 草图y轴的模型方向, 法向)
 _PLANES = {

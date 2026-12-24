@@ -54,22 +54,23 @@ def resolve_semantic_reference(
     reference: SemanticEntityReference,
     candidates: Iterable[Mapping[str, Any]],
 ) -> dict[str, Any]:
-    """@brief 按类型、特征名和几何签名解析候选实体。"""
-    scored: list[tuple[int, Mapping[str, Any]]] = []
+    """只接受类型和全部已提供的标识匹配的实体。得分仅作诊断。"""
+    matches, incomplete = [], []
     for candidate in candidates:
-        score = 0
-        if str(candidate.get("entity_type", candidate.get("type", ""))) == reference.entity_type:
-            score += 4
-        if reference.feature_name and candidate.get("feature_name", candidate.get("name")) == reference.feature_name:
-            score += 3
-        if reference.geometry_signature and candidate.get("geometry_signature") == reference.geometry_signature:
-            score += 5
-        if score:
-            scored.append((score, candidate))
-    if not scored:
+        if not reference.entity_type or candidate.get("entity_type", candidate.get("type")) != reference.entity_type:
+            continue
+        name = candidate.get("feature_name", candidate.get("name"))
+        signature = candidate.get("geometry_signature")
+        if reference.feature_name and name != reference.feature_name:
+            continue
+        if reference.geometry_signature and not signature:
+            incomplete.append(candidate)
+        elif not reference.geometry_signature or signature == reference.geometry_signature:
+            matches.append(candidate)
+    score = 4 + (3 if reference.feature_name else 0) + (5 if reference.geometry_signature else 0)
+    if not matches and len(incomplete) < 2:
         return {"status": "not_found", "reference": reference.to_dict(), "candidates": []}
-    best_score = max(score for score, _ in scored)
-    best = [candidate for score, candidate in scored if score == best_score]
-    if len(best) != 1:
-        return {"status": "ambiguous", "score": best_score, "reference": reference.to_dict(), "candidates": [dict(item) for item in best]}
-    return {"status": "resolved", "score": best_score, "reference": reference.to_dict(), "entity": dict(best[0])}
+    if len(matches) != 1 or incomplete or score == 4:
+        return {"status": "ambiguous", "score": score if matches else score - 5,
+                "reference": reference.to_dict(), "candidates": [dict(item) for item in matches + incomplete]}
+    return {"status": "resolved", "score": score, "reference": reference.to_dict(), "entity": dict(matches[0])}

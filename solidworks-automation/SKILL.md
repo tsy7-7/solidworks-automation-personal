@@ -7,14 +7,20 @@ metadata: { "openclaw": { "homepage": "https://github.com/wzyn20051216/solidwork
 
 # SolidWorks 自动化技能
 
+🛑 **改已有模型先保护现场。** 先读[工作副本和目标面](references/edit-target.md)。已有零件在已保存的隔离副本上用 `PartTarget.check` 核对实例、路径、配置和未保存状态。改孔前按几何签名重新找面；用户接管、重建后找不到唯一面或保存结果不明时停写，保留现场。新零件仍用 PartJob。
+
+**需要设计连接、支架或减重时**，按需读[装拆与工艺复核](references/mount-review.md)对应小节。可调支架用 `review_adjustable_mount` 复核每个档位和工具空间；单姿态零干涉不能证明全行程。局部改动只跟踪受影响接口和依赖，保留原有建模、参数与交付验证。
+
 ## 动手建模前的硬性步骤：设计意图清单（读图/截图/照片类任务必做）
 
 参考图的比例通常不可信，只有**标注值**和**能数出来的特征**可靠。2060 角码因底板孔数读错（3 个读成 2 个）、两端三角筋漏建而返工，后面所有检查都是拿模型和自己的错误设计表比。因此：
 
 1. 先用 `scripts/sw_design_intent.py` 的 `DesignIntent` 列清单：孔数与排布、筋/肋的有无与位置、各尺寸来源 `annotated/counted/derived/estimated/unknown`。
+   - 🛑 已有接口上的垂直直孔，先从用户指定的安装面或配合件独立取得模型坐标法向，写入 `add_holes(..., mount_normal=法向)`。禁止从拟用草图反推。面不明确时传 `None` 停写，核实后再确认。改面后作废旧清单与目视记录。建模前 `assert_ready()` 检查草图方向，建模后 `verify()` 检查实体孔轴。仅适用标准面及其平行偏置，斜孔另核。平行不能证明开口在哪一侧，仍要对照安装面和剖视图。
 2. 用 `render_checklist()` 的结果请用户确认；`estimated`/`unknown` 项（如立板高、厚、底孔位置、筋大小）必须向用户要数值或获得“按此估算”的明确同意，用户确认后才 `confirm()` 并 `assert_ready()`。**未确认不得开始建模。**
    - **只有文字需求、没有参考图时，必须先出示意图再确认。** 用 `scripts/sw_schematic.py`（需 `plotly`）：`preview_from_requirements(...)` 或 `generate_angle_bracket_schematic(plan)` + `generate_angle_bracket_3d(plan)`，输出三视图带尺寸的 HTML 和可旋转的 3D 预览，把路径和清单一起交给用户看。有参考图时也可以用它与原图并排比对。
 3. 常见角码直接用 `scripts/sw_templates.py::plan_angle_bracket()` 取轮廓、孔草图所在基准面和坐标，不要现场推导。
+   - **单向等距安装孔**先验一个种子孔，再按[原生线性阵列流程](references/complex-hole-features.md)调用 `sw_part.linear_pattern_one_direction` 与 `verify_linear_row`。原生定义和实体孔表分别通过才继续。禁止以逐孔循环替代原生阵列。
 4. 建模后调用 `intent.verify(collect_geometry_measurements(model))`：孔位逐项比对且孔总数必须相等。**要点：`run_review` 不检查孔位；`pass`/100 分只说明文件存在、单实体、草图完全定义。** 筋等非孔特征另需包围盒/体积前后对比。
 5. 交付前把模型等轴测图与用户给的原图并排，逐项核对孔数、筋、位置，再 `record_visual_comparison(...)`。未记录前对外只能说“B-Rep 与设计清单一致，未对照来源图”，不能说“符合来源图”。
 
